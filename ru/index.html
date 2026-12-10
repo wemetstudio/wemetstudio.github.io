@@ -48,6 +48,7 @@ textarea{min-height:90px;resize:vertical}
 .dc input:checked+.in small,.dc input:checked+.in .tag{color:#d4d4d8}
 .dc input:focus-visible+.in{border-color:var(--ink)}
 .dc.oth .in{grid-template-columns:1fr}
+.dc.full{cursor:default}.dc.full .in{opacity:.45}.dc.full .tag{color:var(--mut)}
 .sub{margin-top:14px;display:none}.sub.on{display:block}
 /* chips */
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -154,23 +155,30 @@ const TN={v:"Новогодние игрушки из натуральной г�
 const TA={v:"Новогодние игрушки из самосохнущей глины",l:"Новогодние игрушки из самосохнущей глины",h:"Без обжига в печи"};
 const ALL=[FR,CUP,TN,TA];
 const HE="на иврите, с частичной помощью на рус.";
+const PG="или целиком для частной группы";
 // v — точное значение из русской Google-формы; o — даты ивритских групп, уходят как «Другое»
 const DATES=[
  {v:"10.12 в 18.15",d:"10 дек",w:"чт · 18:15",fmt:"Керамика",sub:"фристайл или чашки",tag:"Осталось 1 место",price:"230 ₪",opts:[FR,CUP]},
- {v:"13.12 в 18.30",d:"13 дек",w:"вс · 18:30",fmt:"Фристайл керамика",sub:"(новогодние игрушки — от 190 ₪)",price:"230 ₪",opts:ALL},
+ {v:"13.12 в 18.30",d:"13 дек",w:"вс · 18:30",fmt:"Фристайл керамика",sub:"(новогодние игрушки — от 190 ₪)",tag:"Осталось 3 места",price:"230 ₪",opts:ALL},
  {o:"15.12 в 18.15 (иврит)",d:"15 дек",w:"вт · 18:15",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 6 мест",price:"230 ₪"},
  {o:"18.12 в 10.00 (иврит)",d:"18 дек",w:"пт · 10:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 7 мест",price:"250 ₪"},
- {o:"18.12 в 14.00 (иврит)",d:"18 дек",w:"пт · 14:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 6 мест",price:"250 ₪"},
+ {o:"18.12 в 14.00 (иврит)",d:"18 дек",w:"пт · 14:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 4 места",price:"250 ₪"},
  {v:"19.12 в 17.30",d:"19 дек",w:"сб · 17:30",fmt:"Фристайл керамика",sub:"(новогодние игрушки — 230 ₪)",price:"260 ₪",opts:ALL},
- {o:"20.12 в 18.15 (иврит)",d:"20 дек",w:"вс · 18:15",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 2 места",price:"230 ₪"},
- {v:"21.12 в 18.30",d:"21 дек",w:"пн · 18:30",fmt:"Фристайл керамика",sub:"(новогодние игрушки — от 190 ₪)",price:"230 ₪",opts:ALL},
+ {o:"20.12 в 18.15 (иврит)",d:"20 дек",w:"вс · 18:15",fmt:"Фристайл керамика",sub:HE,full:1,price:"230 ₪"},
+ {v:"21.12 в 18.30",d:"21 дек",w:"пн · 18:30",fmt:"Фристайл керамика",sub:"(новогодние игрушки — от 190 ₪)",tag:"Осталось 6 мест",price:"230 ₪",opts:ALL},
  {v:"22.12 в 19.00",d:"22 дек",w:"вт · 19:00",fmt:"Новогодние венки",price:"350 ₪"},
  {v:"23.12 в 19.00",d:"23 дек",w:"ср · 19:00",fmt:"Новогодние венки",price:"350 ₪"},
+ {o:"25.12 в 10.00",d:"25 дек",w:"пт · 10:00",fmt:"Фристайл керамика",full:1,price:"250 ₪"},
+ {o:"25.12 в 14.00",d:"25 дек",w:"пт · 14:00",fmt:"Фристайл керамика",full:1,price:"250 ₪"},
  {v:"27.12 в 18.15",d:"27 дек",w:"вс · 18:15",fmt:"Фристайл керамика",sub:"(новогодние игрушки — от 190 ₪)",price:"230 ₪",opts:ALL},
+ {o:"28.12 в 18.15",d:"28 дек",w:"пн · 18:15",fmt:"Фристайл керамика",sub:PG,tag:"Осталось 8 мест",price:"230 ₪"},
  {v:"29.12 в 18.15",d:"29 дек",w:"вт · 18:15",fmt:"Фристайл керамика",sub:"(новогодние игрушки — от 190 ₪)",price:"230 ₪",opts:ALL},
+ {o:"30.12 в 18.15",d:"30 дек",w:"ср · 18:15",fmt:"Фристайл керамика",sub:PG,tag:"Осталось 8 мест",price:"230 ₪"},
+ {o:"04.01 в 18.15",d:"4 янв",w:"пн · 18:15",fmt:"Фристайл керамика",sub:PG,tag:"Осталось 8 мест",price:"230 ₪"},
  {o:"06.01 в 12.15 (иврит)",d:"6 янв",w:"ср · 12:15",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 4 места",price:"230 ₪"},
- {o:"08.01 в 10.00 (иврит)",d:"8 янв",w:"пт · 10:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 8 мест",price:"250 ₪"},
- {o:"08.01 в 14.00 (иврит)",d:"8 янв",w:"пт · 14:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 6 мест",price:"250 ₪"},
+ {o:"06.01 в 18.15",d:"6 янв",w:"ср · 18:15",fmt:"Фристайл керамика",sub:PG,tag:"Осталось 8 мест",price:"230 ₪"},
+ {o:"08.01 в 10.00 (иврит)",d:"8 янв",w:"пт · 10:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 6 мест",price:"250 ₪"},
+ {o:"08.01 в 14.00 (иврит)",d:"8 янв",w:"пт · 14:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 3 места",price:"250 ₪"},
  {o:"14.01 в 18.15 (иврит)",d:"14 янв",w:"чт · 18:15",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 6 мест",price:"230 ₪"}
 ];
 const SRC=["Подписан/а на We Met","От Элли","От друга, подруги","Из рекламы"];
@@ -186,7 +194,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"><span>${esc(l)}</span></label>`}).join("");};
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 
-$("dates").innerHTML=DATES.map((x,i)=>`<label class="dc"><input type="radio" name="date" value="${i}"><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${x.tag?`<span class="tag">${esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
+$("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"Мест нет":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
  `<label class="dc oth"><input type="radio" name="date" value="other"><span class="in"><span class="fmt">Другая дата или частная группа<small>Напиши, когда удобно — подберём</small></span></span></label>`;
 chips("src","source",[...SRC,["__other_option__","Другое"]]);
 chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
