@@ -1,0 +1,286 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>הרשמה לסדנה · We Met</title>
+<meta property="og:title" content="הרשמה לסדנה · We Met">
+<meta property="og:description" content="בחרו תאריך, ותוך כמה דקות אתם ברשימת האורחים. המחיר כולל יין, קאווה או תה.">
+<meta property="og:url" content="https://wemetstudio.github.io/he/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wemetstudio.github.io/he/cover.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<meta name="claude:search" content="Форма регистрации на мастер-класс керамической студии на иврите: выбор даты карточками с ценой и свободными местами, контакты, напиток, способ оплаты, правила переноса и что важно знать, после отправки — кнопки оплаты. Минималистичный белый и серый дизайн, справа налево.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, тихая рабочая форма
+   IDEA та же форма, что русская: даты как карточки расписания
+   PICTURE список дат с ценами и местами
+   COLOUR светло-серый фон, белые карточки, графит
+   TYPE Rubik + Inter
+   LAYOUT одна колонка 560px справа налево; на телефоне то же */
+:root{color-scheme:light;--bg:#f5f5f4;--card:#fff;--ink:#18181b;--mut:#71717a;--line:#e4e4e7;--soft:#f4f4f5;--bad:#dc2626;--new:#b45309}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.brand{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mut);margin:0 0 10px;direction:ltr;text-align:right}
+h1{font-size:32px;line-height:1.15;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mut);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin:0 0 14px}
+.card h2{font-size:15px;font-weight:600;margin:0 0 16px;color:var(--mut)}
+.f{margin:0 0 18px}.card>.f:last-child{margin-bottom:0}
+.lb{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+.lb i{font-style:normal;color:var(--mut)}
+.hint{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px;white-space:pre-line}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:12px 14px;min-height:48px;transition:border-color .15s,background .15s}
+input:focus,textarea:focus{outline:none;background:#fff;border-color:var(--ink)}
+#insta,#email,#phone{direction:ltr;text-align:right}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}}
+.dates{display:grid;gap:8px}
+.dc{position:relative;display:block;cursor:pointer}
+.dc input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.dc .in{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid transparent;transition:all .15s}
+.dc .d{font-weight:600;font-size:18px;line-height:1.1}
+.dc .d small{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:2px}
+.dc .fmt{font-size:15px;font-weight:500;line-height:1.3}
+.dc .fmt small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.dc .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--new);margin-bottom:2px}
+.dc .pr{font-weight:600;white-space:nowrap}
+.dc input:checked+.in{background:var(--ink);color:#fff}
+.dc input:checked+.in small,.dc input:checked+.in .tag{color:#d4d4d8}
+.dc input:focus-visible+.in{border-color:var(--ink)}
+.dc.oth .in{grid-template-columns:1fr}
+.prices{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.prices span{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px}.prices b{font-weight:600;margin-left:4px}
+.h3{font-size:15px;font-weight:600;color:var(--mut);margin:22px 0 12px}
+.sqs{display:flex;flex-wrap:wrap;gap:8px}
+.sq{position:relative;flex:none;color:inherit;text-decoration:none}
+.sq span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:84px;border-radius:14px;background:var(--soft);border:1px solid transparent;text-align:center;line-height:1.2;transition:all .15s}
+.sq b{font-size:15px;font-weight:600}.sq small{font-size:12px;color:var(--mut);margin:2px 0 4px}.sq i{font-style:normal;font-size:10.5px;font-weight:500;direction:ltr}
+.sq:hover span,.sq:focus-visible span{border-color:var(--ink)}.sq:active span{background:var(--ink);color:#fff}
+.dc.full{cursor:default}.dc.full .in{opacity:.45}.dc.full .tag{color:var(--mut)}
+.sub{margin-top:14px;display:none}.sub.on{display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border-radius:12px;background:var(--soft);border:1px solid transparent;font-size:15px;transition:all .15s}
+.opts.col{flex-direction:column}.opts.col .opt span{width:100%}
+.opt input:checked+span{background:var(--ink);color:#fff}
+.opt input:focus-visible+span{border-color:var(--ink)}
+.err{display:none;color:var(--bad);font-size:13px;margin:6px 0 0}
+.f.bad .err{display:block}.f.bad input[type=text],.f.bad input[type=email]{border-color:var(--bad)}
+.spec{font-size:13px;color:var(--mut);margin:14px 0 0}.spec b{color:var(--ink);font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3f3f46;cursor:pointer}.chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.soft{font-size:14px;color:#3f3f46;margin:0 0 12px}
+details.info{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:0 0 14px}
+details.info summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:500;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+details.info summary::-webkit-details-marker{display:none}
+details.info summary::after{content:"+";color:var(--mut);font-size:20px}
+details.info[open] summary::after{content:"−"}
+.ib{padding:0 20px 18px;font-size:14px;color:#3f3f46;white-space:pre-line}
+.send{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer;margin-top:6px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
+.done{display:none}.done.on{display:block}
+.done h2{font-size:24px;color:var(--ink);margin:0 0 6px}
+.pay{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;margin:16px 0 10px;padding:0 16px;text-align:center}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.links a{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:15px}
+.contact{font-size:14px;color:var(--mut);margin:16px 0 0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap" dir="rtl" lang="he">
+  <p class="brand">WE MET STUDIO</p>
+  <h1>הרשמה לסדנה</h1>
+  <p class="lead">בחרו תאריך, ותוך כמה דקות אתם ברשימת האורחים. המחיר כולל יין, קאווה או תה.</p>
+
+  <form id="reg" novalidate>
+    <div class="card">
+      <h2>קבוצה פרטית · זמנים פנויים בשבועיים הקרובים</h2>
+      <div class="f" data-k="date">
+        <div class="prices"><span><b>זוג</b> החל מ-420 ₪ לשניים</span><span><b>קבוצה</b> החל מ-190 ₪ למשתתף</span></div>
+        <p class="hint" style="margin:0 0 12px">המחיר הסופי תלוי במספר המשתתפים ובפורמט. לחצו על יום, ייפתח טופס הרשמה לקבוצה פרטית, ונחזור אליכם עם הצעה ושעה מדויקת.</p>
+        <div class="sqs" id="priv"></div>
+        <h3 class="h3">קבוצות פתוחות שאפשר להצטרף אליהן</h3>
+        <div class="dates" id="dates"></div>
+        <input type="text" class="sub" id="date_o" placeholder="כתבו תאריכים נוחים או פרטים על קבוצה פרטית">
+        <p class="err">בחרו תאריך</p>
+      </div>
+      <p class="spec"><b>הצעות מיוחדות:</b> לקבוצות גדולות ולמשרתי מילואים. מכינים כלי אחד בזוג? יש לכם מחיר מיוחד. כתבו לנו בהודעה פרטית <span class="ltr">@we_met_studio</span>.</p>
+    </div>
+
+    <div class="card">
+      <h2>עליך</h2>
+      <div class="two">
+        <div class="f" data-k="name"><label class="lb" for="name">שם <i>*</i></label><input id="name" type="text" autocomplete="given-name"><p class="err">שדה חובה</p></div>
+        <div class="f" data-k="surname"><label class="lb" for="surname">שם משפחה</label><input id="surname" type="text" autocomplete="family-name"></div>
+      </div>
+      <div class="f" data-k="email"><label class="lb" for="email">אימייל <i>*</i></label><input id="email" type="email" autocomplete="email" placeholder="name@gmail.com"><p class="err">יש להזין אימייל תקין</p></div>
+      <div class="f" data-k="contact"><span class="lb" style="margin-bottom:2px">אינסטגרם או טלפון <i>*</i></span><p class="hint" style="margin:0 0 10px">מספיק אחד מהם, כדי שנוכל ליצור קשר.</p>
+        <div class="f"><label class="lb" for="insta">אינסטגרם<span class="hint">אנחנו מתייגים משתתפים ושולחים תזכורות בהודעה פרטית, אם זה בסדר מבחינתך</span></label><input id="insta" type="text" placeholder="@username"></div>
+        <div class="two">
+          <div class="f"><label class="lb" for="phone">טלפון<span class="hint">לתזכורות וליצירת קשר דחוף</span></label><input id="phone" type="tel" autocomplete="tel"></div>
+          <div class="f"><label class="lb" for="bday">יום הולדת<span class="hint">להטבות אפשריות ליום ההולדת</span></label><input id="bday" type="date"></div>
+        </div>
+        <p class="err">הזינו אינסטגרם או טלפון</p>
+      </div>
+      <div class="f" data-k="source"><span class="lb">איך שמעתם עלינו? <i>*</i></span><div class="opts" id="src"></div><input type="text" class="sub" id="source_o" placeholder="כתבו כאן"><p class="err">בחרו אפשרות</p></div>
+      <div class="f"><span class="lb">מה תרצו לשתות?</span><div class="opts" id="drk"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>פרטים</h2>
+      <div class="f"><label class="lb" for="plus">מגיעים עם עוד מישהו?<span class="hint">כתבו ‎+1 / ‎+2 או את האינסטגרם של החברים</span></label><input id="plus" type="text"></div>
+      <div class="f"><span class="lb">איך תשלמו?</span><div class="opts col" id="pay"></div></div>
+      <div class="two">
+        <div class="f"><label class="lb" for="allergy">אלרגיות?<span class="hint">לפעמים מגיעים משתתפים עם כלבים, בתיאום מראש</span></label><input id="allergy" type="text"></div>
+        <div class="f"><label class="lb" for="mil">חיילים / מילואים<span class="hint">4 הספרות האחרונות של החוגר. כל מספר = הנחה למשתתף אחד. כמה משתתפים? כתבו כמה מספרים, למשל 1234, 5678</span></label><input id="mil" type="text" inputmode="numeric"><span class="hint" id="milc" style="color:var(--new);font-weight:500"></span></div>
+      </div>
+      <div class="f"><label class="lb" for="msg">רוצים לכתוב לנו משהו?</label><textarea id="msg"></textarea></div>
+      <label class="chk"><input type="checkbox" id="news"><span>אשמח לקבל עדכונים על סדנאות חדשות והטבות בווטסאפ, SMS או במייל. אפשר להסיר את עצמי בכל רגע.</span></label>
+    </div>
+
+    <div class="card">
+      <h2>חשוב לדעת על קרמיקה</h2>
+      <p class="soft">קרמיקה היא חומר חי, ולפעמים כלי לא שורד את השריפה בתנור. אנחנו עושים הכל כדי שזה לא יקרה, ואם זה קורה, בוחנים כל מקרה לגופו.</p>
+      <div class="f" data-k="ok"><div class="opts" id="okq"></div><p class="err">בחרו אפשרות</p></div>
+    </div>
+
+    <details class="info"><summary>מה חשוב לדעת</summary><div class="ib" id="know"></div></details>
+    <details class="info"><summary>מדיניות דחייה</summary><div class="ib" id="rules"></div></details>
+
+    <a class="send" id="send" href="#">למעבר לתשלום</a>
+    <p class="note">בלחיצה על הכפתור אתם מסכימים לכללי הסטודיו.</p>
+  </form>
+  <section class="card done" id="done" aria-live="polite"></section>
+</div>
+
+<script>
+{
+const ACTION="https://docs.google.com/forms/d/e/1FAIpQLSdzhU5qudUknezY9t6I5x5k-AOrvI9v-2yc2YgDY0vtjU5SdQ/formResponse";
+const E={name:"entry.1569606882",surname:"entry.316077781",insta:"entry.1890350051",phone:"entry.1508929449",source:"entry.317099282",date:"entry.694697660",plus:"entry.1839067384",drink:"entry.1077762945",allergy:"entry.1383393237",mil:"entry.641253179",msg:"entry.2059700981",ok:"entry.1158896583"};
+// v — точное значение варианта из Google-формы на иврите (не менять, иначе запись не попадёт в таблицу)
+const FR="פריסטייל קרמיקה", FRH="כלי אחד גדול או שניים קטנים בעבודת יד: צלחות, קערות, תחתיות, פמוטים";
+// v — вариант из Google-формы; o — даты, которых в форме нет, уходят как «Другое»; full — мест нет
+const PG="או לקבוצה פרטית";
+// Окна для частных групп: календарь студии на неделю (обновлено 10.12).
+// Между мастер-классами 1,5 ч на подготовку; Zoom/совещания не считаем; суббота с 14:00
+const PRIV=[
+ {o:"12.12 окно 14.00-21.00",d:"12.12",w:"שבת",t:"14:00–21:00"},
+ {o:"14.12 окно 18.15-21.00",d:"14.12",w:"יום ב׳",t:"18:15–21:00"},
+ {o:"15.12 окно 10.00-16.30",d:"15.12",w:"יום ג׳",t:"10:00–16:30"},
+ {o:"16.12 окно 14.00-16.30",d:"16.12",w:"יום ד׳",t:"14:00–16:30"},
+ {o:"17.12 окно 10.00-16.30",d:"17.12",w:"יום ה׳",t:"10:00–16:30"},
+ {o:"19.12 окно 14.00-17.00",d:"19.12",w:"שבת",t:"14:00–17:00"},
+ {o:"20.12 окно 10.00-12.30",d:"20.12",w:"יום א׳",t:"10:00–12:30"},
+ {o:"21.12 окно 10.00-13.00",d:"21.12",w:"יום ב׳",t:"10:00–13:00"},
+ {o:"22.12 окно 10.00-13.30",d:"22.12",w:"יום ג׳",t:"10:00–13:30"},
+ {o:"23.12 окно 10.00-17.30",d:"23.12",w:"יום ד׳",t:"10:00–17:30"},
+ {o:"24.12 окно 10.00-12.30",d:"24.12",w:"יום ה׳",t:"10:00–12:30"},
+ {o:"25.12 окно 10.00-16.00",d:"25.12",w:"יום ו׳",t:"10:00–16:00"},
+ {o:"27.12 окно 10.00-16.30",d:"27.12",w:"יום א׳",t:"10:00–16:30"}
+];
+const DATES=[
+ {o:"13.12 at 18.30",d:"13 בדצמ׳",w:"יום א׳ · 18:30",fmt:FR,tag:"נשארו 3 מקומות",price:"230 ₪"},
+ {v:"15.12 at 18.15",d:"15 בדצמ׳",w:"יום ג׳ · 18:15",fmt:FR,tag:"נשארו 6 מקומות",price:"230 ₪"},
+ {v:"18.12 at 10.00",d:"18 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 7 מקומות",price:"250 ₪"},
+ {v:"18.12 at 14.00",d:"18 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 4 מקומות",price:"250 ₪"},
+ {v:"20.12 at 18.15",d:"20 בדצמ׳",w:"יום א׳ · 18:15",fmt:FR,full:1,price:"230 ₪"},
+ {o:"21.12 at 18.15",d:"21 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,tag:"נשארו 6 מקומות",price:"230 ₪"},
+ {o:"28.12 at 18.15",d:"28 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
+ {o:"30.12 at 18.15",d:"30 בדצמ׳",w:"יום ד׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
+ {o:"04.01 at 18.15",d:"4 בינו׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
+ {v:"06.01 at 12.15",d:"6 בינו׳",w:"יום ד׳ · 12:15",fmt:FR,tag:"נשארו 4 מקומות",price:"230 ₪"},
+ {o:"06.01 at 18.15",d:"6 בינו׳",w:"יום ד׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
+ {v:"08.01 at 10.00",d:"8 בינו׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 6 מקומות",price:"250 ₪"},
+ {v:"08.01 at 14.00",d:"8 בינו׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 3 מקומות",price:"250 ₪"},
+ {v:"14.01 at 18.15",d:"14 בינו׳",w:"יום ה׳ · 18:15",fmt:FR,tag:"נשארו 6 מקומות",price:"230 ₪"}
+];
+const SRC=["אני עוקב/ת אחרי We_met_studio","אני עוקב/ת אחרי We_Met_il","מאלי","מחבר/ה","פייסבוק"];
+const DRK=[["תה, מים","תה / מים"],["יין לבן יבש","יין לבן יבש"],["קאווה","קאווה"]];
+// v уходит в «Комментарий» по-русски, чтобы CRM и календарь читали одинаково с русской формой
+const PAY=[["100 (предоплата, вторая часть наличными)","100 ₪ למשתתף עכשיו, היתרה בסטודיו"],["230 (фристайл/чашка)","230 ₪ תשלום מלא (פריסטייל / ספלים)"],["250 (пятница)","250 ₪ תשלום מלא (סדנאות שישי)"],["260 (ваза/скульптура/ханукия)","260 ₪ תשלום מלא (אגרטל / פיסול / חנוכייה)"],["Сертификат","יש לי שובר מתנה"],["Есть проблема с онлайн платежами","יש לי בעיה עם תשלום אונליין"],["Другая сумма","סכום אחר"]];
+const OK=[["כן","הבנתי"],["אני צריך/ה פרטים נוספים","אשמח לפרטים נוספים"]];
+const LINKS=[{m:"100",l:"100 ₪ מקדמה",u:"https://meshulam.co.il/s/9ab6c7e4-445c-9465-8f48-e32c400f06b1"},{m:"230",l:"230 ₪",u:"https://meshulam.co.il/s/3b4b9299-b5af-59d4-943e-99ce2190b248"},{m:"250",l:"250 ₪",u:"https://pay.grow.link/NTI3NzI~f9ada4d77340ee0e631118afa4f681c2-NDEyNzEyMQ"},{m:"260",l:"260 ₪",u:"https://meshulam.co.il/s/d06163bd-ab20-c665-a6ee-ccf9d6e0c25c"},{l:"290 ₪",u:"https://meshulam.co.il/s/02c09abd-ac7a-7a75-6f89-6bdb53c6c37f"}];
+const KNOW="• הכלים מוכנים לא לפני 25 יום, ובממוצע אחרי 45–60 יום.\n• אנחנו שומרים כלים מוכנים עד 60 יום. אחרי זה הם עשויים לעבור למרקט צדקה או למרקט של We Met: אין לנו אפשרות לשמור אותם יותר, ועם הזמן איננו יכולים להבטיח את שלמותם.\n• חפצים שנשכחו נשמרים עד 7 ימים, ואיננו אחראים להם.\n• השירותים אצלנו לא תמיד עובדים, אבל יש כמה אפשרויות ידידותיות בסביבה, ונכוון אתכם.\n• בבניין יש מדרגות, המקלט במרחק דקה.\n• מסירת מספר טלפון מהווה הסכמה לקבלת הודעות מידע מהסטודיו: תזכורות לסדנאות, מועדי מוכנות ושמירה של הכלים ומידע נוסף על העבודות שלכם.\n\nנחלת בנימין 97, תל אביב · ‎@we_met_studio · WhatsApp ‎053-7321363";
+const RULES="דחייה, 1–2 משתתפים (לא כולל שבתות וחגים)\n• 72 שעות ומעלה מראש: דחייה ללא חיוב\n• 48–72 שעות מראש: חיוב של 50 ₪ למשתתף\n• פחות מ-48 שעות: חיוב של 100 ₪ למשתתף\n• ביום הסדנה המקדמה אינה מוחזרת\n\nדחייה, קבוצות מ-3 משתתפים (לא כולל שבתות וחגים)\n• 6 ימים ומעלה מראש: דחייה ללא חיוב\n• פחות מ-6 ימים: חיוב של 100 ₪ למשתתף\n\nאפשר למצוא מחליף/ה, ואז אין חיוב.\n\nנסיבות חריגות\nאם הסדנה לא יכולה להתקיים מסיבות שאינן בשליטת הסטודיו (לרבות הנחיות פיקוד העורף, פעילות מלחמתית, אסון טבע או הוראות הרשויות), נציע להעביר את ההשתתפות למועד אחר ללא תוספת תשלום. אם לא ניתן לדחות, נחזיר את התשלום בניכוי הוצאות שנגרמו בפועל בקשר לסדנה זו (חומרים, תשלום למנחה, שכירות המקום); כל מקרה נבחן לגופו. אם הסדנה התקיימה באופן חלקי, ההחזר יחושב באופן יחסי לחלק שהתקיים.\nאם כלים נפגעו כתוצאה מנסיבות כאלה, הסטודיו אינו אחראי לכך, אך ישתדל להציע פתרון או פיצוי.\n\nכללים אלה אינם גורעים מזכויות הלקוח לפי חוק הגנת הצרכן, התשמ״א–1981, והתקנות שהותקנו מכוחו.";
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"><span>${esc(l)}</span></label>`}).join("");};
+const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
+
+const PF="https://docs.google.com/forms/d/e/1FAIpQLSfy4ISeJoccUA7PKQF1BwD_dxxTDuR8PPF0pDYGMdzovVn40g/viewform?usp=pp_url&entry.1753222212=";
+$("priv").innerHTML=PRIV.map(x=>`<a class="sq" href="${PF+encodeURIComponent(x.d+" ("+x.w+") "+x.t)}" target="_blank" rel="noopener"><span><b>${esc(x.d)}</b><small>${esc(x.w)}</small><i>${esc(x.t)}</i></span></a>`).join("");
+$("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
+ `<label class="dc oth"><input type="radio" name="date" value="other"><span class="in"><span class="fmt">תאריך אחר או קבוצה פרטית<small>כתבו מתי נוח לכם, ונמצא מועד</small></span></span></label>`;
+chips("src","source",[...SRC,["__other_option__","אחר"]]);
+chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
+const milN=()=>($("mil").value.match(/\d{4}/g)||[]).length;
+$("mil").addEventListener("input",()=>{const n=milN(); $("milc").textContent=n?(n===1?"הנחה למשתתף אחד":"הנחה ל-"+n+" משתתפים"):"";});
+$("rules").textContent=RULES; $("know").textContent=KNOW;
+
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.name==="date"){ $("date_o").classList.toggle("on",t.value==="other"); if(t.value==="other") $("date_o").focus(); }
+  if(t.name==="source") $("source_o").classList.toggle("on",t.value==="__other_option__");
+  const f=t.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");
+});
+document.addEventListener("input",e=>{const f=e.target.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");});
+// дата из ссылки: ?date=15.12
+const qd=new URLSearchParams(location.search).get("date");
+if(qd){const i=DATES.findIndex(x=>!x.full&&(x.v||x.o).startsWith(qd)); if(i>=0){const r=document.querySelector(`input[name="date"][value="${i}"]`); r.checked=true;}}
+
+function check(k){
+  if(k==="date"){const v=val("date"); return v&&(v!=="other"||$("date_o").value.trim());}
+  if(k==="name") return !!$("name").value.trim();
+  if(k==="contact") return !!($("insta").value.trim()||$("phone").value.trim());
+  if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
+  if(k==="source"){const v=val("source"); return v&&(v!=="__other_option__"||$("source_o").value.trim());}
+  if(k==="ok") return !!val("ok");
+  return true;
+}
+function done(){
+  const p=val("pay"); const pick=LINKS.findIndex(l=>l.m&&p&&p.startsWith(l.m));
+  let h=`<h2>תודה!</h2><p>אתם ברשימת האורחים. כדי להשלים את ההרשמה, נא לשלם על ההשתתפות.</p>`;
+  if(pick>=0) h+=`<a class="pay" href="${LINKS[pick].u}" target="_blank" rel="noopener">לתשלום ${esc(LINKS[pick].l)}</a><p class="hint" style="margin:0 0 8px">סכומים אחרים</p>`;
+  h+=`<ul class="links">${LINKS.filter((_,i)=>i!==pick).map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.l)}</span><span>←</span></a></li>`).join("")}</ul><p class="contact">אם משהו לא מסתדר בתשלום, כתבו לנו בהודעה פרטית <span class="ltr">@we_met_studio</span> או בווטסאפ <span class="ltr">+972 053-7321363</span>.</p>`;
+  $("done").innerHTML=h; $("reg").style.display="none"; $("done").classList.add("on"); window.scrollTo({top:0,behavior:"smooth"});
+}
+const KEYS=["date","name","email","contact","source","ok"];
+function build(){
+  const data=[]; const add=(k,v)=>data.push([k,v]);
+  add("emailAddress",$("email").value.trim());
+  let insta=false;
+  for(const k of ["name","surname","insta","phone","plus","allergy","mil"]){const v=$(k).value.trim(); if(v){add(E[k],v); if(k==="insta") insta=true;}}
+  if(!insta) add(E.insta,"—"); // в Google-форме инстаграм обязателен
+  const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim());}
+  const dv=val("date"); const x=DATES[+dv];
+  if(dv==="other"){add(E.date,"__other_option__"); add(E.date+".other_option_response",$("date_o").value.trim());}
+  else if(dv[0]==="p"){const q=PRIV[+dv.slice(1)]; add(E.date,"__other_option__"); add(E.date+".other_option_response","Частная группа: "+q.o);}
+  else if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
+  else if(x) add(E.date,x.v);
+  for(const k of ["drink","ok"]){const v=val(k); if(v) add(E[k],v);}
+  // в форме на иврите нет полей оплаты и дня рождения: пишем их служебной строкой в «משהו נוסף», как формат в русской
+  const b=$("bday").value, pay=val("pay"), msg=$("msg").value.trim();
+  const m=["Формат: Фристайл керамика",pay&&("Оплата: "+pay),b&&("ДР: "+b),milN()&&("Скидка милуим: "+milN()+" чел."),$("news").checked&&"Согласие на рассылку: да",msg].filter(Boolean).join(" | ");
+  add(E.msg,m);
+  return data.map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
+}
+// Отправка как на русской странице: тихий POST в Google-форму (работает на сайте wemetstudio.github.io)
+$("send").addEventListener("click",e=>{
+  e.preventDefault();
+  let first=null;
+  for(const k of KEYS){const f=document.querySelector(`.f[data-k="${k}"]`); const g=check(k); f.classList.toggle("bad",!g); if(!g&&!first) first=f;}
+  if(first){first.scrollIntoView({behavior:"smooth",block:"center"}); return;}
+  const btn=$("send"); if(btn.dataset.busy) return; btn.dataset.busy=1; btn.textContent="שולחים…";
+  const fail=()=>{delete btn.dataset.busy; btn.textContent="למעבר לתשלום"; alert("משהו השתבש. נסו שוב או כתבו לנו בווטסאפ 053-7321363");};
+  fetch(ACTION,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:build()}).then(done).catch(fail);
+});
+$("reg").addEventListener("submit",e=>e.preventDefault());
+}
+</script>
+
+</body></html>
