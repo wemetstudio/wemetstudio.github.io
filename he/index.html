@@ -265,8 +265,10 @@ function build(){
   for(const k of ["drink","ok"]){const v=val(k); if(v) add(E[k],v);}
   // в форме на иврите нет полей оплаты и дня рождения: пишем их служебной строкой в «משהו נוסף», как формат в русской
   const b=$("bday").value, pay=val("pay"), msg=$("msg").value.trim();
-  const m=["Формат: Фристайл керамика",pay&&("Оплата: "+pay),b&&("ДР: "+b),milN()&&("Скидка милуим: "+milN()+" чел."),$("news").checked&&"Согласие на рассылку: да",msg].filter(Boolean).join(" | ");
-  add(E.msg,m);
+  // сообщение клиента — в свою колонку, служебное — в отдельную последнюю колонку «לשימוש הסטודיו · служебное»
+  if(msg) add(E.msg,msg);
+  const m=[pay&&("Оплата: "+pay),b&&("ДР: "+b),milN()&&("Скидка милуим: "+milN()+" чел."),$("news").checked&&"Согласие на рассылку: да"].filter(Boolean).join(" | ");
+  if(m) add("entry.1797733026",m);
   return data.map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
 }
 // Отправка как на русской странице: тихий POST в Google-форму (работает на сайте wemetstudio.github.io)
