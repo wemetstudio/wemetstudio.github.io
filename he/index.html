@@ -113,7 +113,7 @@ details.info[open] summary::after{content:"−"}
 
     <div class="card">
       <h2>עליך</h2>
-      <div class="f"><label class="lb" for="plus">מגיעים עם עוד מישהו?<span class="hint">כתבו ‎+1 / ‎+2 או את האינסטגרם של החברים</span></label><input id="plus" type="text"></div>
+      <div class="f"><label class="lb" for="plus">כמה משתתפים תהיו?<span class="hint">אם אתם מגיעים לבד, השאירו את השדה ריק</span></label><input id="plus" type="text" inputmode="numeric"></div>
       <div class="two">
         <div class="f" data-k="name"><label class="lb" for="name">שם <i>*</i></label><input id="name" type="text" autocomplete="given-name"><p class="err">שדה חובה</p></div>
         <div class="f" data-k="surname"><label class="lb" for="surname">שם משפחה</label><input id="surname" type="text" autocomplete="family-name"></div>
@@ -254,7 +254,9 @@ function build(){
   const data=[]; const add=(k,v)=>data.push([k,v]);
   add("emailAddress",$("email").value.trim());
   let insta=false;
-  for(const k of ["name","surname","insta","phone","plus","allergy","mil"]){const v=$(k).value.trim(); if(v){add(E[k],v); if(k==="insta") insta=true;}}
+  // «Сколько вас будет?»: число N уходит в таблицу как +N-1 (всего N), чтобы CRM считала гостей как раньше
+  {const pv=$("plus").value.trim(); const n=/^\d+$/.test(pv)?+pv:0; if(n>=2) $("plus").dataset.out="+"+(n-1)+" (всего "+n+")"; else if(n===1) $("plus").dataset.out=""; else $("plus").dataset.out=pv;}
+  for(const k of ["name","surname","insta","phone","plus","allergy","mil"]){const v=k==="plus"?$(k).dataset.out:$(k).value.trim(); if(v){add(E[k],v); if(k==="insta") insta=true;}}
   if(!insta) add(E.insta,"—"); // в Google-форме инстаграм обязателен
   const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim()||"—");}
   else {add(E.source,"__other_option__"); add(E.source+".other_option_response","—");} // в Google-форме вопрос обязательный
