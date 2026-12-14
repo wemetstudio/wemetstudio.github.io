@@ -169,7 +169,11 @@ const E={name:"entry.1569606882",surname:"entry.316077781",insta:"entry.18903500
 const FR="פריסטייל קרמיקה", FRH="כלי אחד גדול או שניים קטנים בעבודת יד: צלחות, קערות, תחתיות, פמוטים";
 // v — вариант из Google-формы; o — даты, которых в форме нет, уходят как «Другое»; full — мест нет
 const PG="או לקבוצה פרטית";
-const DATES=[
+// Правило: дата исчезает, когда заканчивается её день (по времени Израиля)
+const TODAY=(()=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem"}).format(new Date()).split("-").map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]));})();
+const dateOf=s=>{const m=String(s).match(/(\d{1,2})\.(\d{2})/); if(!m) return null; let y=TODAY.getUTCFullYear(); let d=new Date(Date.UTC(y,+m[2]-1,+m[1])); if(d-TODAY>1000*86400*185) d=new Date(Date.UTC(y-1,+m[2]-1,+m[1])); else if(TODAY-d>1000*86400*180) d=new Date(Date.UTC(y+1,+m[2]-1,+m[1])); return d;};
+const upcoming=x=>{const d=dateOf(x.d&&/\./.test(x.d)?x.d:(x.o||x.v)); return !d||d>=TODAY;};
+const DATES_ALL=[
  {v:"15.12 at 18.15",d:"15 בדצמ׳",w:"יום ג׳ · 18:15",fmt:FR,tag:"נשארו 2 מקומות",price:"230 ₪"},
  {v:"18.12 at 10.00",d:"18 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,full:1,price:"250 ₪"},
  {v:"18.12 at 14.00",d:"18 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 4 מקומות",price:"250 ₪"},
@@ -186,6 +190,7 @@ const DATES=[
  {v:"08.01 at 14.00",d:"8 בינו׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 4 מקומות",price:"250 ₪"},
  {v:"14.01 at 18.15",d:"14 בינו׳",w:"יום ה׳ · 18:15",fmt:FR,tag:"נשארו 4 מקומות",price:"230 ₪"}
 ];
+const DATES=DATES_ALL.filter(upcoming);
 const SRC=["אני עוקב/ת אחרי We_met_studio","אני עוקב/ת אחרי We_Met_il","מאלי","מחבר/ה","פייסבוק"];
 const DRK=[["תה, מים","תה / מים"],["יין לבן יבש","יין לבן יבש"],["קאווה","קאווה"]];
 // v уходит в «Комментарий» по-русски, чтобы CRM и календарь читали одинаково с русской формой
