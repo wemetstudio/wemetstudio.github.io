@@ -53,6 +53,8 @@ textarea{min-height:90px;resize:vertical}
 .dc input:focus-visible+.in{border-color:var(--ink)}
 .dc.oth .in{grid-template-columns:1fr}
 .prices{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.prices span{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px}.prices b{font-weight:600;margin-left:4px}
+.fmts{display:grid;gap:8px}.fmts a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none}.fmts a:hover{background:#ececee}.fmts b{font-weight:600;font-size:16px}.fmts span{grid-column:1;font-size:13.5px;color:#52525b}.fmts i{grid-column:2;grid-row:1/3;font-style:normal;font-size:18px;color:var(--mut)}
+.slotlink{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
 .h3{font-size:15px;font-weight:600;color:var(--mut);margin:22px 0 12px}
 .sqs{display:flex;flex-wrap:wrap;gap:8px}
 .sq{position:relative;flex:none;color:inherit;text-decoration:none}
@@ -98,14 +100,19 @@ details.info[open] summary::after{content:"−"}
 
   <form id="reg" novalidate>
     <div class="card">
-      <h2>קבוצה פרטית · זמנים פנויים בשבועיים הקרובים</h2>
+      <h2>איזה פורמט מתאים לכם?</h2>
+      <div class="fmts">
+        <a href="/private/"><b>אתם שניים, והשעות בלוח לא מתאימות לכם?</b><span>זוגות: החל מ-420 ₪ לשניים. יש סלוטים פנויים גם בשעות היום.</span><i>←</i></a>
+        <a href="/private/"><b>חבורה או אירוע?</b><span>קבוצה פרטית: בוחרים סלוט, ואנחנו חוזרים אליכם עם הצעה.</span><i>←</i></a>
+        <a href="#dates"><b>רוצים להצטרף לקבוצה קיימת?</b><span>נרשמים לתאריך ברשימה למטה.</span><i>↓</i></a>
+      </div>
+      <p class="spec" style="margin-top:12px">בלוח התאריכים למטה מופיעה בעיקר סדנת קרמיקה פריסטייל. אם אתם רוצים אירוע פרטי, בחרו סלוט דרך הקישורים למעלה.</p>
+    </div>
+
+    <div class="card">
+      <h2>קבוצות פתוחות · הצטרפות לפי מקום פנוי</h2>
       <div class="f" data-k="date">
-        <div class="prices"><span><b>זוג</b> החל מ-420 ₪ לשניים</span><span><b>קבוצה</b> החל מ-190 ₪ למשתתף</span></div>
-        <p class="hint" style="margin:0 0 12px">המחיר הסופי תלוי במספר המשתתפים ובפורמט. לחצו על יום, ייפתח טופס הרשמה לקבוצה פרטית, ונחזור אליכם עם הצעה ושעה מדויקת.</p>
-        <div class="sqs" id="priv"></div>
-        <h3 class="h3">קבוצות פתוחות שאפשר להצטרף אליהן</h3>
         <div class="dates" id="dates"></div>
-        <input type="text" class="sub" id="date_o" placeholder="כתבו תאריכים נוחים או פרטים על קבוצה פרטית">
         <p class="err">בחרו תאריך</p>
       </div>
       <p class="spec"><b>הצעות מיוחדות:</b> לקבוצות גדולות ולמשרתי מילואים. מכינים כלי אחד בזוג? יש לכם מחיר מיוחד. כתבו לנו בהודעה פרטית <span class="ltr">@we_met_studio</span>.</p>
@@ -127,7 +134,7 @@ details.info[open] summary::after{content:"−"}
 
     <div class="card">
       <h2>פרטים</h2>
-      <div class="f"><label class="lb" for="plus">כמה משתתפים תהיו?<span class="hint">אם אתם מגיעים לבד, השאירו את השדה ריק</span></label><input id="plus" type="text" inputmode="numeric"></div>
+      <div class="f"><label class="lb" for="plus">כמה משתתפים תהיו?<span class="hint">אם אתם מגיעים לבד, השאירו את השדה ריק. אם מגיעים עם עוד אחד: +1, עם עוד שניים: +2</span></label><input id="plus" type="text" placeholder="+1, +2" inputmode="numeric"></div>
       <div class="f"><span class="lb">מה תרצו לשתות?</span><div class="opts" id="drk"></div></div>
       <div class="two">
         <div class="f"><label class="lb" for="allergy">אלרגיות?<span class="hint">לפעמים מגיעים משתתפים עם כלבים, בתיאום מראש</span></label><input id="allergy" type="text"></div>
@@ -162,21 +169,6 @@ const E={name:"entry.1569606882",surname:"entry.316077781",insta:"entry.18903500
 const FR="פריסטייל קרמיקה", FRH="כלי אחד גדול או שניים קטנים בעבודת יד: צלחות, קערות, תחתיות, פמוטים";
 // v — вариант из Google-формы; o — даты, которых в форме нет, уходят как «Другое»; full — мест нет
 const PG="או לקבוצה פרטית";
-// Окна для частных групп: календарь студии на неделю (обновлено 14.12).
-// Между мастер-классами 1,5 ч на подготовку; Zoom/совещания не считаем; суббота с 14:00
-const PRIV=[
- {o:"15.12 окно 10.00-16.30",d:"15.12",w:"יום ג׳",t:"10:00–16:30"},
- {o:"16.12 окно 14.00-16.30",d:"16.12",w:"יום ד׳",t:"14:00–16:30"},
- {o:"17.12 окно 10.00-16.30",d:"17.12",w:"יום ה׳",t:"10:00–16:30"},
- {o:"19.12 окно 14.00-17.00",d:"19.12",w:"שבת",t:"14:00–17:00"},
- {o:"20.12 окно 10.00-12.30",d:"20.12",w:"יום א׳",t:"10:00–12:30"},
- {o:"21.12 окно 10.00-13.00",d:"21.12",w:"יום ב׳",t:"10:00–13:00"},
- {o:"22.12 окно 10.00-13.30",d:"22.12",w:"יום ג׳",t:"10:00–13:30"},
- {o:"23.12 окно 10.00-17.30",d:"23.12",w:"יום ד׳",t:"10:00–17:30"},
- {o:"24.12 окно 10.00-12.30",d:"24.12",w:"יום ה׳",t:"10:00–12:30"},
- {o:"25.12 окно 14.00-16.00",d:"25.12",w:"יום ו׳",t:"14:00–16:00"},
- {o:"27.12 окно 10.00-16.30",d:"27.12",w:"יום א׳",t:"10:00–16:30"}
-];
 const DATES=[
  {v:"15.12 at 18.15",d:"15 בדצמ׳",w:"יום ג׳ · 18:15",fmt:FR,tag:"נשארו 2 מקומות",price:"230 ₪"},
  {v:"18.12 at 10.00",d:"18 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,full:1,price:"250 ₪"},
@@ -189,7 +181,6 @@ const DATES=[
  {o:"28.12 at 18.15",d:"28 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {o:"30.12 at 18.15",d:"30 בדצמ׳",w:"יום ד׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {o:"04.01 at 18.15",d:"4 בינו׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
- {v:"06.01 at 12.15",d:"6 בינו׳",w:"יום ד׳ · 12:15",fmt:FR,full:1,price:"230 ₪"},
  {o:"06.01 at 18.15",d:"6 בינו׳",w:"יום ד׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {v:"08.01 at 10.00",d:"8 בינו׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 6 מקומות",price:"250 ₪"},
  {v:"08.01 at 14.00",d:"8 בינו׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 4 מקומות",price:"250 ₪"},
@@ -209,10 +200,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"><span>${esc(l)}</span></label>`}).join("");};
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 
-const PF="https://docs.google.com/forms/d/e/1FAIpQLSfy4ISeJoccUA7PKQF1BwD_dxxTDuR8PPF0pDYGMdzovVn40g/viewform?usp=pp_url&entry.1753222212=";
-$("priv").innerHTML=PRIV.map(x=>`<a class="sq" href="${PF+encodeURIComponent(x.d+" ("+x.w+") "+x.t)}" target="_blank" rel="noopener"><span><b>${esc(x.d)}</b><small>${esc(x.w)}</small><i>${esc(x.t)}</i></span></a>`).join("");
-$("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
- `<label class="dc oth"><input type="radio" name="date" value="other"><span class="in"><span class="fmt">תאריך אחר או קבוצה פרטית<small>כתבו מתי נוח לכם, ונמצא מועד</small></span></span></label>`;
+$("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("");
 chips("src","source",[...SRC,["__other_option__","אחר"]]);
 chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 const milN=()=>($("mil").value.match(/\d{4}/g)||[]).length;
@@ -221,7 +209,6 @@ $("rules").textContent=RULES; $("know").textContent=KNOW;
 
 document.addEventListener("change",e=>{
   const t=e.target;
-  if(t.name==="date"){ $("date_o").classList.toggle("on",t.value==="other"); if(t.value==="other") $("date_o").focus(); }
   if(t.name==="source") $("source_o").classList.toggle("on",t.value==="__other_option__");
   const f=t.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");
 });
@@ -231,7 +218,7 @@ const qd=new URLSearchParams(location.search).get("date");
 if(qd){const i=DATES.findIndex(x=>!x.full&&(x.v||x.o).startsWith(qd)); if(i>=0){const r=document.querySelector(`input[name="date"][value="${i}"]`); r.checked=true;}}
 
 function check(k){
-  if(k==="date"){const v=val("date"); return v&&(v!=="other"||$("date_o").value.trim());}
+  if(k==="date"){return !!val("date");}
   if(k==="name") return !!$("name").value.trim();
   if(k==="insta") return !!$("insta").value.trim();
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
@@ -258,9 +245,7 @@ function build(){
   const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim()||"—");}
   else {add(E.source,"__other_option__"); add(E.source+".other_option_response","—");} // в Google-форме вопрос обязательный
   const dv=val("date"); const x=DATES[+dv];
-  if(dv==="other"){add(E.date,"__other_option__"); add(E.date+".other_option_response",$("date_o").value.trim());}
-  else if(dv[0]==="p"){const q=PRIV[+dv.slice(1)]; add(E.date,"__other_option__"); add(E.date+".other_option_response","Частная группа: "+q.o);}
-  else if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
+  if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
   else if(x) add(E.date,x.v);
   for(const k of ["drink","ok"]){const v=val(k); if(v) add(E[k],v);}
   // в форме на иврите нет полей оплаты и дня рождения: пишем их служебной строкой в «משהו נוסף», как формат в русской
