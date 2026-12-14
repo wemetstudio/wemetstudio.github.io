@@ -113,7 +113,7 @@ details.info[open] summary::after{content:"−"}
     <div class="card"><h2>מתי?</h2>
       <div class="two">
         <div class="f" data-k="date"><label class="lb" for="date">תאריך <i>*</i><span class="hint" id="win"></span></label><input id="date" type="date"><p class="err">בחרו תאריך</p></div>
-        <div class="f"><label class="lb" for="time">שעה</label><input id="time" type="text" placeholder="18:00" inputmode="numeric"></div>
+        <div class="f"><label class="lb" for="time">שעה</label><input id="time" type="time" step="300"></div>
       </div>
     </div>
     <div class="card"><h2>עליך</h2>
@@ -150,7 +150,11 @@ details.info[open] summary::after{content:"−"}
 {
 const ACTION="https://docs.google.com/forms/d/e/1FAIpQLSfy4ISeJoccUA7PKQF1BwD_dxxTDuR8PPF0pDYGMdzovVn40g/formResponse";
 const E={phone:"entry.1136133038",where:"entry.2123993559",addr:"entry.830703914",co:"entry.524067213",n:"entry.375231272",name:"entry.2092238618",insta:"entry.1709773155",date:"entry.1753222212",ev:"entry.479301265",type:"entry.588393791",drink:"entry.611837140",ext:"entry.572372202",ok:"entry.2109138769"};
-const PRIV=[
+// Правило: дата исчезает, когда заканчивается её день (по времени Израиля)
+const TODAY=(()=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem"}).format(new Date()).split("-").map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]));})();
+const dateOf=s=>{const m=String(s).match(/(\d{1,2})\.(\d{2})/); if(!m) return null; let y=TODAY.getUTCFullYear(); let d=new Date(Date.UTC(y,+m[2]-1,+m[1])); if(d-TODAY>1000*86400*185) d=new Date(Date.UTC(y-1,+m[2]-1,+m[1])); else if(TODAY-d>1000*86400*180) d=new Date(Date.UTC(y+1,+m[2]-1,+m[1])); return d;};
+const upcoming=x=>{const d=dateOf(x.d&&/\./.test(x.d)?x.d:(x.o||x.v)); return !d||d>=TODAY;};
+const PRIV_ALL=[
  {o:"15.12 окно 10.00-16.30",d:"15.12",w:"יום ג׳",t:"10:00–16:30"},
  {o:"16.12 окно 14.00-16.30",d:"16.12",w:"יום ד׳",t:"14:00–16:30"},
  {o:"17.12 окно 10.00-16.30",d:"17.12",w:"יום ה׳",t:"10:00–16:30"},
@@ -161,8 +165,12 @@ const PRIV=[
  {o:"23.12 окно 10.00-17.30",d:"23.12",w:"יום ד׳",t:"10:00–17:30"},
  {o:"24.12 окно 10.00-12.30",d:"24.12",w:"יום ה׳",t:"10:00–12:30"},
  {o:"25.12 окно 14.00-16.00",d:"25.12",w:"יום ו׳",t:"14:00–16:00"},
- {o:"27.12 окно 10.00-16.30",d:"27.12",w:"יום א׳",t:"10:00–16:30"}
+ {o:"27.12 окно 10.00-16.30",d:"27.12",w:"יום א׳",t:"10:00–16:30"},
+ {o:"28.12 окно весь день",d:"28.12",w:"יום ב׳",t:"כל היום"},
+ {o:"29.12 окно весь день",d:"29.12",w:"יום ג׳",t:"כל היום"},
+ {o:"30.12 окно 10.00-17.30",d:"30.12",w:"יום ד׳",t:"10:00–17:30"}
 ];
+const PRIV=PRIV_ALL.filter(upcoming); if(!PRIV.length) document.getElementById("slots").style.display="none";
 const PHOTOS=[]; // сюда вставить адреса фото, они покажутся сверху
 const TYP=["קרמיקה","קוסמטיקה טבעית","נרות","פרחים","קרמיקה מחימר מתייבש אוויר","דייט","טעימות יין","תכשיטי קרמיקה"];
 const WH=[["בסטודיו We Met","בסטודיו We Met"],["מיקום שלנו","אצלכם, במיקום שלכם"]];
