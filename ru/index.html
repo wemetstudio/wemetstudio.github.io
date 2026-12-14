@@ -47,7 +47,7 @@ textarea{min-height:90px;resize:vertical}
 .dc input:checked+.in{background:var(--ink);color:#fff}
 .dc input:checked+.in small,.dc input:checked+.in .tag{color:#d4d4d8}
 .dc input:focus-visible+.in{border-color:var(--ink)}
-.dc.oth .in{grid-template-columns:1fr}
+.dc.oth .in{grid-template-columns:1fr auto}.dc.oth{text-decoration:none;color:inherit}
 .dc.full{cursor:default}.dc.full .in{opacity:.45}.dc.full .tag{color:var(--mut)}
 .sub{margin-top:14px;display:none}.sub.on{display:block}
 /* chips */
@@ -190,7 +190,7 @@ const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isAr
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 
 $("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"Мест нет":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
- `<label class="dc oth"><input type="radio" name="date" value="other"><span class="in"><span class="fmt">Другая дата или частная группа<small>Напиши, когда удобно — подберём</small></span></span></label>`;
+ `<a class="dc oth" href="/private-ru/"><span class="in"><span class="fmt">Другая дата или частная группа<small>Выбери свободный слот и оставь заявку</small></span><span class="pr">→</span></span></a>`;
 chips("src","source",[...SRC,["__other_option__","Другое"]]);
 chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 $("rules").textContent=RULES; $("know").textContent=KNOW;
