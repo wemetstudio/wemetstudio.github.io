@@ -113,7 +113,6 @@ details.info[open] summary::after{content:"−"}
 
     <div class="card">
       <h2>עליך</h2>
-      <div class="f"><label class="lb" for="plus">כמה משתתפים תהיו?<span class="hint">אם אתם מגיעים לבד, השאירו את השדה ריק</span></label><input id="plus" type="text" inputmode="numeric"></div>
       <div class="two">
         <div class="f" data-k="name"><label class="lb" for="name">שם <i>*</i></label><input id="name" type="text" autocomplete="given-name"><p class="err">שדה חובה</p></div>
         <div class="f" data-k="surname"><label class="lb" for="surname">שם משפחה</label><input id="surname" type="text" autocomplete="family-name"></div>
@@ -124,16 +123,18 @@ details.info[open] summary::after{content:"−"}
         <div class="f"><label class="lb" for="phone">טלפון<span class="hint">לתזכורות וליצירת קשר דחוף</span></label><input id="phone" type="tel" autocomplete="tel"></div>
         <div class="f"><label class="lb" for="bday">יום הולדת<span class="hint">להטבות אפשריות ליום ההולדת</span></label><input id="bday" type="date"></div>
       </div>
-      <div class="f"><span class="lb">מה תרצו לשתות?</span><div class="opts" id="drk"></div></div>
     </div>
 
     <div class="card">
       <h2>פרטים</h2>
-      <div class="f"><span class="lb">איך תשלמו?</span><div class="opts col" id="pay"></div></div>
+      <div class="f"><label class="lb" for="plus">כמה משתתפים תהיו?<span class="hint">אם אתם מגיעים לבד, השאירו את השדה ריק</span></label><input id="plus" type="text" inputmode="numeric"></div>
+      <div class="f"><span class="lb">מה תרצו לשתות?</span><div class="opts" id="drk"></div></div>
       <div class="two">
         <div class="f"><label class="lb" for="allergy">אלרגיות?<span class="hint">לפעמים מגיעים משתתפים עם כלבים, בתיאום מראש</span></label><input id="allergy" type="text"></div>
         <div class="f"><label class="lb" for="mil">חיילים / מילואים<span class="hint">4 הספרות האחרונות של החוגר. כל מספר = הנחה למשתתף אחד. כמה משתתפים? כתבו כמה מספרים, למשל 1234, 5678</span></label><input id="mil" type="text" inputmode="numeric"><span class="hint" id="milc" style="color:var(--new);font-weight:500"></span></div>
       </div>
+      <div class="f" data-k="source"><span class="lb">איך שמעתם עלינו?</span><div class="opts" id="src"></div><input type="text" class="sub" id="source_o" placeholder="כתבו כאן"></div>
+      <div class="f"><span class="lb">איך תשלמו?</span><div class="opts col" id="pay"></div></div>
       <div class="f"><label class="lb" for="msg">רוצים לכתוב לנו משהו?</label><textarea id="msg"></textarea></div>
       <label class="chk"><input type="checkbox" id="news"><span>אשמח לקבל עדכונים על סדנאות חדשות והטבות בווטסאפ, SMS או במייל. אפשר להסיר את עצמי בכל רגע.</span></label>
     </div>
@@ -142,10 +143,6 @@ details.info[open] summary::after{content:"−"}
       <h2>חשוב לדעת על קרמיקה</h2>
       <p class="soft">קרמיקה היא חומר חי, ולפעמים כלי לא שורד את השריפה בתנור. אנחנו עושים הכל כדי שזה לא יקרה, ואם זה קורה, בוחנים כל מקרה לגופו.</p>
       <div class="f" data-k="ok"><div class="opts" id="okq"></div><p class="err">בחרו אפשרות</p></div>
-    </div>
-
-    <div class="card">
-      <div class="f" data-k="source"><span class="lb">איך שמעתם עלינו?</span><div class="opts" id="src"></div><input type="text" class="sub" id="source_o" placeholder="כתבו כאן"></div>
     </div>
 
     <details class="info"><summary>מה חשוב לדעת</summary><div class="ib" id="know"></div></details>
