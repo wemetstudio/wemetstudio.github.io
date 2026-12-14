@@ -215,7 +215,7 @@ function check(k){
 const KEYS=["name","email","phone","insta","type","ev","date","n","where","drink","ok"];
 function build(){
   const d=[]; const add=(k,v)=>d.push([k,v]);
-  add("emailAddress",$("email").value.trim());
+  add("entry.1556369182",$("email").value.trim()); add("fvv","1"); add("pageHistory","0");
   for(const k of ["name","phone","ev","n","co"]) {let v=$(k).value.trim(); if(k==="ev"&&document.querySelector('input[name="ext"][value="'+GIFT+'"]:checked')) v+=" | + "+GIFT; if(v||k!=="co") add(E[k],v);}
   add(E.insta,$("insta").value.trim());
   const [y,m,dd]=$("date").value.split("-"); const tm=$("time").value.trim();
