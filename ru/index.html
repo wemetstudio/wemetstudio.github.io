@@ -121,7 +121,7 @@ details.info[open] summary::after{content:"−"}
 
     <div class="card">
       <h2>Детали</h2>
-      <div class="f" data-k="plus"><span class="lb">Сколько вас будет? <i>*</i></span><div class="opts" id="plq"></div><p class="err">Выбери вариант</p></div>
+      <div class="f" data-k="plus"><span class="lb">Сколько вас будет? <i>*</i></span><div class="opts" id="plq"></div><input type="text" inputmode="numeric" class="sub" id="plus_o" placeholder="Напиши, сколько вас"><p class="err">Выбери вариант</p></div>
       <div class="f" data-k="drink"><span class="lb">Что будешь пить?</span><div class="opts" id="drk"></div></div>
       <div class="f" data-k="source"><span class="lb">Как ты узнал(а) о нас? <i>*</i></span><div class="opts" id="src"></div><input type="text" class="sub" id="source_o" placeholder="Напиши свой вариант"><p class="err">Выбери вариант</p></div>
       <div class="f" data-k="pay"><span class="lb">Как будешь оплачивать?</span><div class="opts col" id="pay"></div></div>
@@ -192,13 +192,14 @@ const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"
 $("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"Мест нет":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
  `<a class="dc oth" href="/private-ru/"><span class="in"><span class="fmt">Другая дата или частная группа<small>Выбери свободный слот и оставь заявку</small></span><span class="pr">→</span></span></a>`;
 chips("src","source",[...SRC,["__other_option__","Другое"]]);
-chips("plq","plus",["1","2","3"]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
+chips("plq","plus",["1","2","3","4","5","6",["__more__","Больше"]]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 $("rules").textContent=RULES; $("know").textContent=KNOW;
 
 // дата из ссылки: ?date=13.12
 const qd=new URLSearchParams(location.search).get("date");
 document.addEventListener("change",e=>{
   const t=e.target;
+  if(t.name==="plus") $("plus_o").classList.toggle("on",t.value==="__more__");
   if(t.name==="date"){
     const x=DATES[+t.value];
     $("date_o").classList.toggle("on",t.value==="other"); if(t.value==="other") $("date_o").focus();
@@ -217,7 +218,7 @@ function check(k){
   if(k==="contact") return !!($("insta").value.trim()||$("phone").value.trim());
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
   if(k==="source"){const v=val("source"); return v&&(v!=="__other_option__"||$("source_o").value.trim());}
-  if(k==="plus") return !!val("plus");
+  if(k==="plus"){const v=val("plus"); return !!v&&(v!=="__more__"||+$("plus_o").value.replace(/\D/g,"")>=1);}
   if(k==="ok") return !!val("ok");
   return true;
 }
@@ -233,7 +234,7 @@ function build(){
   const data={}; const add=(k,v)=>{data[k]=v;};
   const em=$("email").value.trim(); if(em) add("emailAddress",em);
   for(const k of ["name","surname","insta","phone"]){const v=$(k).value.trim(); if(v) add(E[k],v);}
-  {const n=+val("plus")||1; if(n>=2) add(E.plus,"+"+(n-1)+" (всего "+n+")");}
+  {const n=+(val("plus")==="__more__"?$("plus_o").value.replace(/\D/g,""):val("plus"))||1; if(n>=2) add(E.plus,"+"+(n-1)+" (всего "+n+")");}
   if(!data[E.insta]) add(E.insta,"—"); // в Google-форме инстаграм обязателен
   const b=$("bday").value; if(b){const [y,m,d]=b.split("-"); add(E.bday+"_year",y); add(E.bday+"_month",String(+m)); add(E.bday+"_day",String(+d));}
   const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim());}
