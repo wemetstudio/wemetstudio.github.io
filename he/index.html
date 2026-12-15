@@ -134,7 +134,7 @@ details.info[open] summary::after{content:"−"}
 
     <div class="card">
       <h2>פרטים</h2>
-      <div class="f" data-k="plus"><span class="lb">כמה משתתפים תהיו? <i>*</i></span><div class="opts" id="plq"></div><input type="hidden" id="plus_out"><p class="err">בחרו אפשרות</p></div>
+      <div class="f" data-k="plus"><span class="lb">כמה משתתפים תהיו? <i>*</i></span><div class="opts" id="plq"></div><input type="text" inputmode="numeric" class="sub" id="plus_o" placeholder="כתבו כמה משתתפים"><input type="hidden" id="plus_out"><p class="err">בחרו אפשרות</p></div>
       <div class="f"><span class="lb">מה תרצו לשתות?</span><div class="opts" id="drk"></div></div>
       <div class="two">
         <div class="f"><label class="lb" for="allergy">אלרגיות?<span class="hint">לפעמים מגיעים משתתפים עם כלבים, בתיאום מראש</span></label><input id="allergy" type="text"></div>
@@ -207,13 +207,14 @@ const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"
 
 $("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("");
 chips("src","source",[...SRC,["__other_option__","אחר"]]);
-chips("plq","plus",["1","2","3"]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
+chips("plq","plus",["1","2","3","4","5","6",["__more__","יותר"]]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 const milN=()=>($("mil").value.match(/\d{4}/g)||[]).length;
 $("mil").addEventListener("input",()=>{const n=milN(); $("milc").textContent=n?(n===1?"הנחה למשתתף אחד":"הנחה ל-"+n+" משתתפים"):"";});
 $("rules").textContent=RULES; $("know").textContent=KNOW;
 
 document.addEventListener("change",e=>{
   const t=e.target;
+  if(t.name==="plus") $("plus_o").classList.toggle("on",t.value==="__more__");
   if(t.name==="source") $("source_o").classList.toggle("on",t.value==="__other_option__");
   const f=t.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");
 });
@@ -228,7 +229,7 @@ function check(k){
   if(k==="insta") return !!$("insta").value.trim();
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
   if(k==="source"){const v=val("source"); return v&&(v!=="__other_option__"||$("source_o").value.trim());}
-  if(k==="plus") return !!val("plus");
+  if(k==="plus"){const v=val("plus"); return !!v&&(v!=="__more__"||+$("plus_o").value.replace(/\D/g,"")>=1);}
   if(k==="ok") return !!val("ok");
   return true;
 }
@@ -245,7 +246,7 @@ function build(){
   add("emailAddress",$("email").value.trim());
   let insta=false;
   // «Сколько вас будет?»: число N уходит в таблицу как +N-1 (всего N), чтобы CRM считала гостей как раньше
-  {const pv=val("plus"); const n=/^\d+$/.test(pv)?+pv:0; if(n>=2) $("plus_out").value="+"+(n-1)+" (всего "+n+")"; else if(n===1) $("plus_out").value=""; else $("plus_out").value=pv;}
+  {const pv=val("plus")==="__more__"?$("plus_o").value.replace(/\D/g,""):val("plus"); const n=/^\d+$/.test(pv)?+pv:0; if(n>=2) $("plus_out").value="+"+(n-1)+" (всего "+n+")"; else if(n===1) $("plus_out").value=""; else $("plus_out").value=pv;}
   for(const k of ["name","surname","insta","phone","plus","allergy","mil"]){const v=k==="plus"?$("plus_out").value:$(k).value.trim(); if(v){add(E[k],v); if(k==="insta") insta=true;}}
   if(!insta) add(E.insta,"—"); // в Google-форме инстаграм обязателен
   const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim()||"—");}
