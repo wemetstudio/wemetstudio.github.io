@@ -134,7 +134,7 @@ details.info[open] summary::after{content:"−"}
 
     <div class="card">
       <h2>פרטים</h2>
-      <div class="f"><label class="lb" for="plus">כמה משתתפים תהיו?<span class="hint">אם אתם מגיעים לבד, השאירו את השדה ריק. אם מגיעים עם עוד אחד: +1, עם עוד שניים: +2</span></label><input id="plus" type="text" placeholder="+1, +2" inputmode="numeric"></div>
+      <div class="f" data-k="plus"><span class="lb">כמה משתתפים תהיו? <i>*</i></span><div class="opts" id="plq"></div><input type="hidden" id="plus_out"><p class="err">בחרו אפשרות</p></div>
       <div class="f"><span class="lb">מה תרצו לשתות?</span><div class="opts" id="drk"></div></div>
       <div class="two">
         <div class="f"><label class="lb" for="allergy">אלרגיות?<span class="hint">לפעמים מגיעים משתתפים עם כלבים, בתיאום מראש</span></label><input id="allergy" type="text"></div>
@@ -176,7 +176,7 @@ const upcoming=x=>{const d=dateOf(x.d&&/\./.test(x.d)?x.d:(x.o||x.v)); return !d
 const DATES_ALL=[
  {v:"15.12 at 18.15",d:"15 בדצמ׳",w:"יום ג׳ · 18:15",fmt:FR,tag:"נשארו 2 מקומות",price:"230 ₪"},
  {v:"18.12 at 10.00",d:"18 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,full:1,price:"250 ₪"},
- {v:"18.12 at 14.00",d:"18 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 3 מקומות",price:"250 ₪"},
+ {v:"18.12 at 14.00",d:"18 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 2 מקומות",price:"250 ₪"},
  {v:"20.12 at 18.15",d:"20 בדצמ׳",w:"יום א׳ · 18:15",fmt:FR,full:1,price:"230 ₪"},
  {o:"21.12 at 18.15",d:"21 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,tag:"נשארו 6 מקומות",price:"230 ₪"},
  {o:"23.12 at 19.00",d:"23 בדצמ׳",w:"יום ד׳ · 19:00",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
@@ -207,7 +207,7 @@ const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"
 
 $("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("");
 chips("src","source",[...SRC,["__other_option__","אחר"]]);
-chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
+chips("plq","plus",["1","2","3"]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 const milN=()=>($("mil").value.match(/\d{4}/g)||[]).length;
 $("mil").addEventListener("input",()=>{const n=milN(); $("milc").textContent=n?(n===1?"הנחה למשתתף אחד":"הנחה ל-"+n+" משתתפים"):"";});
 $("rules").textContent=RULES; $("know").textContent=KNOW;
@@ -228,6 +228,7 @@ function check(k){
   if(k==="insta") return !!$("insta").value.trim();
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
   if(k==="source"){const v=val("source"); return v&&(v!=="__other_option__"||$("source_o").value.trim());}
+  if(k==="plus") return !!val("plus");
   if(k==="ok") return !!val("ok");
   return true;
 }
@@ -238,14 +239,14 @@ function done(){
   h+=`<ul class="links">${LINKS.filter((_,i)=>i!==pick).map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.l)}</span><span>←</span></a></li>`).join("")}</ul><p class="contact">אם משהו לא מסתדר בתשלום, כתבו לנו בהודעה פרטית <span class="ltr">@we_met_studio</span> או בווטסאפ <span class="ltr">+972 053-7321363</span>.</p>`;
   $("done").innerHTML=h; $("reg").style.display="none"; $("done").classList.add("on"); window.scrollTo({top:0,behavior:"smooth"});
 }
-const KEYS=["date","name","email","insta","ok"];
+const KEYS=["date","name","email","insta","plus","ok"];
 function build(){
   const data=[]; const add=(k,v)=>data.push([k,v]);
   add("emailAddress",$("email").value.trim());
   let insta=false;
   // «Сколько вас будет?»: число N уходит в таблицу как +N-1 (всего N), чтобы CRM считала гостей как раньше
-  {const pv=$("plus").value.trim(); const n=/^\d+$/.test(pv)?+pv:0; if(n>=2) $("plus").dataset.out="+"+(n-1)+" (всего "+n+")"; else if(n===1) $("plus").dataset.out=""; else $("plus").dataset.out=pv;}
-  for(const k of ["name","surname","insta","phone","plus","allergy","mil"]){const v=k==="plus"?$(k).dataset.out:$(k).value.trim(); if(v){add(E[k],v); if(k==="insta") insta=true;}}
+  {const pv=val("plus"); const n=/^\d+$/.test(pv)?+pv:0; if(n>=2) $("plus_out").value="+"+(n-1)+" (всего "+n+")"; else if(n===1) $("plus_out").value=""; else $("plus_out").value=pv;}
+  for(const k of ["name","surname","insta","phone","plus","allergy","mil"]){const v=k==="plus"?$("plus_out").value:$(k).value.trim(); if(v){add(E[k],v); if(k==="insta") insta=true;}}
   if(!insta) add(E.insta,"—"); // в Google-форме инстаграм обязателен
   const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim()||"—");}
   else {add(E.source,"__other_option__"); add(E.source+".other_option_response","—");} // в Google-форме вопрос обязательный
