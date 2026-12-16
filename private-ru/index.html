@@ -61,6 +61,7 @@ details.info summary::-webkit-details-marker{display:none}
 details.info summary::after{content:"+";color:var(--mut);font-size:20px}
 details.info[open] summary::after{content:"−"}
 .ib{padding:0 20px 18px;font-size:14px;color:#3f3f46;white-space:pre-line}
+.kh{font-size:16px;font-weight:700;color:var(--ink);margin:18px 0 8px;padding:8px 12px;background:var(--soft);border-radius:10px;border-left:4px solid var(--ink)}.kh:first-child{margin-top:4px}.kb{margin:0 0 4px}
 .send{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer;margin-top:6px}
 .send:disabled{opacity:.6}
 .note{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
@@ -82,7 +83,7 @@ details.info[open] summary::after{content:"−"}
 .sqs{display:flex;flex-wrap:wrap;gap:8px}.sq{position:relative;flex:none;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer}
 .sq span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:84px;border-radius:14px;background:var(--soft);border:1px solid transparent;text-align:center;line-height:1.2;transition:all .15s}
 .sq b{font-size:15px;font-weight:600}.sq small{font-size:12px;color:var(--mut);margin:2px 0 4px}.sq i{font-style:normal;font-size:10.5px;font-weight:500;direction:ltr}
-.sq:hover span{border-color:var(--ink)}.sq.on span{background:var(--ink);color:#fff}.sq.on small{color:#d4d4d8}
+.sq:disabled{cursor:default;opacity:1}.sq.on span{background:var(--ink);color:#fff}.sq.on small{color:#d4d4d8}
 .prices{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.prices span{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px}.prices b{font-weight:600;margin-left:4px}
 .steps{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:flex;gap:10px;font-size:14px;color:#3f3f46}
@@ -100,11 +101,11 @@ details.info[open] summary::after{content:"−"}
   </div>
   <div class="card" id="slots"><h2>Ближайшие слоты для частных групп</h2>
     <div class="prices"><span><b>Пара</b> от 420 ₪ на двоих</span><span><b>Группа</b> от 190 ₪ с участника</span></div>
-    <p class="hint" style="margin:0 0 12px">Нажми на свободный день, и он подставится в форму ниже. Итоговая цена зависит от количества участников и формата. Не нашлось удобного дня? Выбери любую другую дату в форме, мы проверим.</p>
+    <p class="hint" style="margin:0 0 12px">Это предварительные свободные дни на ближайшее время, выбрать их здесь пока нельзя. Итоговая цена зависит от количества участников и формата. Финальную дату и условия согласуем с менеджером в директе Instagram.</p>
     <div class="sqs" id="priv"></div>
   </div>
   <div class="card"><h2>Как это работает</h2>
-    <ol class="steps"><li>Заполняешь форму, это займёт пару минут.</li><li>Менеджер пишет тебе в директ Instagram с предложением и точным временем.</li><li>Вносишь предоплату (100 ₪ за участника) или всю сумму, и дата закреплена.</li></ol><p class="hint" style="margin:12px 0 0"><b>Регистрация проходит после согласования финального времени и условий с менеджером в директе Instagram.</b></p></div>
+    <ol class="steps"><li>Сначала согласуй с менеджером в директе Instagram финальную дату и условия.</li><li>После согласования заполни форму регистрации для брони.</li><li>Внеси предоплату: минимум 100 ₪ за участника или сразу всю сумму, и дата закреплена.</li></ol><p class="hint" style="margin:12px 0 0"><b>Регистрация проходит после согласования финального времени и условий с менеджером в директе Instagram.</b></p></div>
   <form id="reg" novalidate>
     <div class="card"><h2>Когда?</h2>
       <div class="two">
@@ -122,7 +123,8 @@ details.info[open] summary::after{content:"−"}
     </div>
     <div class="card"><h2>Мероприятие</h2>
       <div class="f" data-k="type"><span class="lb">Какой мастер-класс? <i>*</i></span><div class="opts" id="typ"></div><input type="text" class="sub" id="type_o" placeholder="Напиши свой вариант"><p class="err">Выбери вариант</p></div>
-      <div class="f" data-k="org"><label class="lb" for="org">Название организации / повод <i>*</i><span class="hint">Например: день рождения, девичник, название компании</span></label><input id="org" type="text"><p class="err">Заполни это поле</p></div>
+      <div class="f"><label class="lb" for="org">Название организации<span class="hint">Если мероприятие от компании</span></label><input id="org" type="text"></div>
+      <div class="f" data-k="ev"><label class="lb" for="ev">Повод <i>*</i><span class="hint">Например: день рождения, девичник, корпоратив</span></label><input id="ev" type="text"><p class="err">Заполни это поле</p></div>
       <div class="f" data-k="n"><label class="lb" for="n">Количество участников <i>*</i></label><input id="n" type="text" inputmode="numeric"><p class="err">Заполни это поле</p></div>
     </div>
     <div class="card"><h2>Детали</h2>
@@ -171,21 +173,22 @@ const DRK=["Чай, вода","Вино","Игристое"];
 const GIFT="Подарки для гостей";
 const EXT=["Фотограф/видеограф","Легкие закуски","Украшение студии","Продление праздника",GIFT];
 const OK=[["Да","Да, согласен(на)"]];
-const KNOW="Бронирование и оплата\n• Для фиксации даты необходима предоплата 100 ₪ за участника или 100% за мероприятие. Ссылка на оплату придёт после заполнения формы.\n• Если количество участников уменьшится, сообщите нам не позднее чем за 7 дней до мероприятия. Если уведомление поступит позже, оплата производится за то количество человек, которое было подтверждено в последней переписке или при бронировании.\n\nЕда и напитки\n• Можно принести лёгкие закуски: твёрдый сыр, сухие снеки, орехи. Другие варианты обсуждаются индивидуально, напишите нам заранее.\n• Просим не приносить блюда с маслом, майонезом, томатными соусами, песто и другую жирную или ярко окрашенную еду. Если после мероприятия потребуется дополнительная уборка из-за пятен, студия вправе запросить доплату за клининг.\n\nБезопасность и удобства\n• В здании есть лестница, а также миклат в минуте ходьбы от студии.\n• Туалет в студии сейчас на ремонте, но есть туалеты в 30 секундах ходьбы от нас.\n• В случае порчи имущества студия может запросить компенсацию за восстановление.\n\nГотовые изделия\n• Изделия готовы через 35–65 дней после мероприятия.\n• Готовые работы мы храним до 60 дней. После этого изделия могут быть переданы на благотворительный маркет или маркет We Met.\n\nАдрес студии: Nahalat Binyamin, 97, Tel Aviv", RULES="Перенос мероприятия (не включая шаббат и праздники)\n• Перенос за 14 и более дней: полный перенос внесённых средств.\n• Перенос менее чем за 14 дней: удерживается 100 ₪ с человека.\n\nЧрезвычайные ситуации\n• В случае чрезвычайных ситуаций или войны (включая указания Пикуд а-Ореф) мы постараемся предложить альтернативную дату. Если это невозможно, студия вправе удержать фактические расходы, которые уже были понесены (работа мадриха, подготовка материалов, аренда и т.д.). Каждый случай рассматриваем индивидуально и с пониманием.\n\nМастер-классы по керамике\n• Глина — живой и природный материал, поэтому мы не можем гарантировать 100% сохранность всех изделий на этапах обжига и глазировки. Со своей стороны мы сопровождаем вас и даём рекомендации во время мастер-класса и максимально бережно относимся к изделиям на всех этапах.\n• В случае форс-мажоров (природные катаклизмы, военные события), если изделия были повреждены, мы не сможем возместить их стоимость, но обязательно постараемся смягчить этот опыт.";
+const KNOW="Еда и напитки\n• Можно принести лёгкие закуски: твёрдый сыр, сухие снеки, орехи. Другие варианты обсуждаются индивидуально, напишите нам заранее.\n• Просим не приносить блюда с маслом, майонезом, томатными соусами, песто и другую жирную или ярко окрашенную еду. Если после мероприятия потребуется дополнительная уборка из-за пятен, студия вправе запросить доплату за клининг.\n\nГотовые изделия из керамики\n• Изделия готовы через 35–65 дней после мероприятия.\n• Готовые работы мы храним до 60 дней. После этого изделия могут быть переданы на благотворительный маркет или маркет We Met.\n• Глина — живой и природный материал, поэтому мы не можем гарантировать 100% сохранность всех изделий на этапах обжига и глазировки. Со своей стороны мы сопровождаем вас и даём рекомендации во время мастер-класса и максимально бережно относимся к изделиям на всех этапах.\n• В случае форс-мажоров (природные катаклизмы, военные события), если изделия были повреждены, мы не сможем возместить их стоимость, но обязательно постараемся смягчить этот опыт.\n\nБезопасность и удобства\n• В здании есть лестница, а также миклат в 1,5 минуты ходьбы от студии.\n• Туалет в студии сейчас на ремонте, но есть туалеты в 30 секундах ходьбы от нас.\n• В случае порчи имущества студия может запросить компенсацию за восстановление.\n\nАдрес студии: Nahalat Binyamin, 97, Tel Aviv", RULES="Бронирование и оплата\n• Для фиксации даты необходима предоплата: минимум 100 ₪ за участника или сразу вся сумма (100% за мероприятие). Ссылка на оплату придёт после заполнения формы.\n• Если количество участников уменьшится, сообщите нам не позднее чем за 7 дней до мероприятия. Если уведомление поступит позже, оплата производится за то количество человек, которое было подтверждено в последней переписке или при бронировании.\n\nПеренос мероприятия (не включая шаббат и праздники)\n• Перенос за 14 и более дней: полный перенос внесённых средств.\n• Перенос менее чем за 14 дней: удерживается 100 ₪ с человека.\n\nЧрезвычайные ситуации\n• В случае чрезвычайных ситуаций или войны (включая указания Пикуд а-Ореф) мы постараемся предложить альтернативную дату. Если это невозможно, студия вправе удержать фактические расходы, которые уже были понесены (работа мадриха, подготовка материалов, аренда и т.д.). Каждый случай рассматриваем индивидуально и с пониманием.";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chips=(id,name,list,type="radio")=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<label class="opt"><input type="${type}" name="${name}" value="${esc(v)}"><span>${esc(l)}</span></label>`}).join("");};
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 if(PHOTOS.length) $("gal").className="gal", $("gal").innerHTML=PHOTOS.map(p=>`<img src="${esc(p)}" alt="" loading="lazy">`).join("");
 const iso=d=>{const [dd,mm]=d.split(".");const y=dateOf(d).getUTCFullYear();return y+"-"+mm+"-"+dd;};
-$("priv").innerHTML=PRIV.map((x,i)=>`<button type="button" class="sq" data-i="${i}"><span><b>${esc(x.d)}</b><small>${esc(x.w)}</small><i>${esc(x.t)}</i></span></button>`).join("");
+$("priv").innerHTML=PRIV.map((x,i)=>`<button type="button" class="sq" data-i="${i}" disabled tabindex="-1"><span><b>${esc(x.d)}</b><small>${esc(x.w)}</small><i>${esc(x.t)}</i></span></button>`).join("");
 $("priv").addEventListener("click",e=>{const b=e.target.closest(".sq"); if(!b) return; const x=PRIV[+b.dataset.i];
   document.querySelectorAll("#priv .sq").forEach(s=>s.classList.toggle("on",s===b));
   $("date").value=iso(x.d); $("win").textContent="Свободное окно: "+x.t; $("date").closest(".f").classList.remove("bad");
   $("reg").scrollIntoView({behavior:"smooth",block:"start"});});
 $("date").addEventListener("input",()=>{$("win").textContent=""; document.querySelectorAll("#priv .sq").forEach(s=>s.classList.remove("on"));});
 chips("typ","type",[...TYP,["__other_option__","Другое"]]); chips("drk","drink",DRK,"checkbox"); chips("ext","ext",EXT,"checkbox"); chips("okq","ok",OK);
-$("know").textContent=KNOW; $("rules").textContent=RULES;
+const fmt=t=>t.split("\n\n").map(b=>{const L=b.split("\n"); if(!L[0].includes("•")&&!L[0].includes(":")&&L[0].length<80) return `<div class="kh">${esc(L[0])}</div><div class="kb">${esc(L.slice(1).join("\n"))}</div>`; return `<div class="kb">${esc(b)}</div>`;}).join("");
+$("know").innerHTML=fmt(KNOW); $("rules").innerHTML=fmt(RULES);
 const qd=new URLSearchParams(location.search).get("d");
 if(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd)) $("date").value=qd;
 document.addEventListener("change",e=>{
@@ -195,7 +198,7 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("input",e=>{const f=e.target.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");});
 function check(k){
-  if(["name","org","n","phone","insta"].includes(k)) return !!$(k).value.trim();
+  if(["name","ev","n","phone","insta"].includes(k)) return !!$(k).value.trim();
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
   if(k==="date") return !!$("date").value;
   if(k==="type"){const v=val("type"); return v&&(v!=="__other_option__"||$("type_o").value.trim());}
@@ -203,12 +206,12 @@ function check(k){
   if(k==="ok") return !!val("ok");
   return true;
 }
-const KEYS=["date","name","email","phone","insta","type","org","n","drink","ok"];
+const KEYS=["date","name","email","phone","insta","type","ev","n","drink","ok"];
 function build(){
   const d=[]; const add=(k,v)=>d.push([k,v]);
   add(E.email,$("email").value.trim()); add("fvv","1"); add("pageHistory","0");
   for(const k of ["name","phone","n","insta"]) add(E[k],$(k).value.trim());
-  let org=$("org").value.trim(); if(document.querySelector('input[name="ext"][value="'+GIFT+'"]:checked')) org+=" | + "+GIFT; add(E.org,org);
+  let org=$("ev").value.trim(); const og=$("org").value.trim(); if(og) org+=" | Организация: "+og; if(document.querySelector('input[name="ext"][value="'+GIFT+'"]:checked')) org+=" | + "+GIFT; add(E.org,org);
   const [y,m,dd]=$("date").value.split("-"); const tm=$("time").value.trim();
   add(E.date,dd+"."+m+"."+y+(tm?" "+tm:""));
   const ty=val("type"); add(E.type,ty); if(ty==="__other_option__") add(E.type+".other_option_response",$("type_o").value.trim());
@@ -218,7 +221,7 @@ function build(){
   return d.map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
 }
 function done(){
-  $("done").innerHTML=`<h2>Спасибо!</h2><p>Мы получили заявку и вернёмся с предложением, точным временем и ссылкой на оплату предоплаты.</p><p class="contact">Вопросы? Напиши нам в директ <span class="ltr">@we_met_il</span> или в WhatsApp <span class="ltr">053-7321363</span>.</p>`;
+  $("done").innerHTML=`<h2>Спасибо!</h2><p>Мы получили заявку и пришлём ссылку на оплату предоплаты (минимум 100 ₪ за участника или вся сумма). Дата закрепляется после оплаты.</p><p class="contact">Вопросы? Напиши нам в директ <span class="ltr">@we_met_il</span> или в WhatsApp <span class="ltr">053-7321363</span>.</p>`;
   $("reg").style.display="none"; $("done").classList.add("on"); window.scrollTo({top:0,behavior:"smooth"});
 }
 $("send").addEventListener("click",e=>{
