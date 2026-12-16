@@ -110,13 +110,11 @@ details.info[open] summary::after{content:"−"}
         <div class="f" data-k="surname"><label class="lb" for="surname">Фамилия</label><input id="surname" type="text" autocomplete="family-name"></div>
       </div>
       <div class="f" data-k="email"><label class="lb" for="email">Email <i>*</i></label><input id="email" type="email" autocomplete="email" placeholder="name@gmail.com"><p class="err">Нужен корректный email</p></div>
-      <div class="f" data-k="contact"><span class="lb" style="margin-bottom:2px">Инстаграм или телефон <i>*</i></span><p class="hint" style="margin:0 0 10px">Достаточно чего-то одного, чтобы мы могли с тобой связаться.</p>
-      <div class="f"><label class="lb" for="insta">Инстаграм<span class="hint">Отмечаем участников и присылаем напоминания в директ, если ты не против</span></label><input id="insta" type="text" placeholder="@username"></div>
+      <div class="f" data-k="insta"><label class="lb" for="insta">Инстаграм <i>*</i><span class="hint">Отмечаем участников и присылаем напоминания в директ, если ты не против</span></label><input id="insta" type="text" placeholder="@username"><p class="err">Укажи инстаграм</p></div>
       <div class="two">
         <div class="f"><label class="lb" for="phone">Телефон<span class="hint">Для напоминаний и экстренной связи</span></label><input id="phone" type="tel" autocomplete="tel"></div>
         <div class="f" data-k="bday"><label class="lb" for="bday">День рождения<span class="hint">Для возможных спецпредложений ко дню рождения</span></label><input id="bday" type="date"></div>
       </div>
-      <p class="err">Укажи инстаграм или телефон</p></div>
     </div>
 
     <div class="card">
@@ -215,7 +213,7 @@ if(qd){const i=DATES.findIndex(x=>(x.v||x.o).startsWith(qd)); if(i>=0){const r=d
 function check(k){
   if(k==="date"){const v=val("date"); return v&&(v!=="other"||$("date_o").value.trim());}
   if(k==="name") return !!$(k).value.trim();
-  if(k==="contact") return !!($("insta").value.trim()||$("phone").value.trim());
+  if(k==="insta") return !!$("insta").value.trim();
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
   if(k==="source"){const v=val("source"); return v&&(v!=="__other_option__"||$("source_o").value.trim());}
   if(k==="plus"){const v=val("plus"); return !!v&&(v!=="__more__"||+$("plus_o").value.replace(/\D/g,"")>=1);}
@@ -229,7 +227,7 @@ function done(){
   h+=`<ul class="links">${LINKS.filter((_,i)=>i!==pick).map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.l)}</span><span>→</span></a></li>`).join("")}</ul><p class="contact">Если с оплатой что-то не так — пиши в директ @we_met_il или WhatsApp +972 053-7321363.</p>`;
   $("done").innerHTML=h; $("reg").style.display="none"; $("done").classList.add("on"); window.scrollTo(0,0);
 }
-const KEYS=["date","name","email","contact","source","plus","ok"];
+const KEYS=["date","name","email","insta","source","plus","ok"];
 function build(){
   const data={}; const add=(k,v)=>{data[k]=v;};
   const em=$("email").value.trim(); if(em) add("emailAddress",em);
