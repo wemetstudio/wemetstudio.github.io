@@ -178,7 +178,7 @@ const DATES_ALL=[
  {v:"18.12 at 10.00",d:"18 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,full:1,price:"250 ₪"},
  {v:"18.12 at 14.00",d:"18 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשאר מקום 1",price:"250 ₪"},
  {v:"20.12 at 18.15",d:"20 בדצמ׳",w:"יום א׳ · 18:15",fmt:FR,full:1,price:"230 ₪"},
- {o:"21.12 at 18.15",d:"21 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,tag:"נשארו 3 מקומות",price:"230 ₪"},
+ {o:"21.12 at 18.15",d:"21 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,tag:"נשאר מקום 1",price:"230 ₪"},
  {o:"23.12 at 19.00",d:"23 בדצמ׳",w:"יום ד׳ · 19:00",fmt:FR+" / נרות",sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {o:"25.12 at 10.00",d:"25 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,full:1,price:"250 ₪"},
  {o:"25.12 at 14.00",d:"25 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"250 ₪"},
@@ -188,7 +188,8 @@ const DATES_ALL=[
  {o:"06.01 at 18.15",d:"6 בינו׳",w:"יום ד׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {v:"08.01 at 10.00",d:"8 בינו׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 6 מקומות",price:"250 ₪"},
  {v:"08.01 at 14.00",d:"8 בינו׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 4 מקומות",price:"250 ₪"},
- {v:"14.01 at 18.15",d:"14 בינו׳",w:"יום ה׳ · 18:15",fmt:FR,tag:"נשארו 4 מקומות",price:"230 ₪"}
+ {v:"14.01 at 18.15",d:"14 בינו׳",w:"יום ה׳ · 18:15",fmt:FR,tag:"נשארו 4 מקומות",price:"230 ₪"},
+{o:"26.01 at 18.15",d:"26 בינו׳",w:"יום ג׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"}
 ];
 const DATES=DATES_ALL.filter(upcoming);
 const SRC=["אני עוקב/ת אחרי We_met_studio","אני עוקב/ת אחרי We_Met_il","מאלי","מחבר/ה","פייסבוק"];
@@ -206,6 +207,7 @@ const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isAr
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 
 $("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("");
+$("dates").innerHTML+=`<label class="dc"><input type="radio" name="date" value="custom"><span class="in" style="grid-template-columns:1fr"><span class="fmt">תאריך אחר, לכתוב ידנית<small style="font-size:11.5px">תאריך שסוכם מראש עם המנהל/ת באינסטגרם</small></span></span></label><input type="text" class="sub" id="date_o" placeholder="לדוגמה: 02.02 ב-18:15">`;
 chips("src","source",[...SRC,["__other_option__","אחר"]]);
 chips("plq","plus",["1","2","3","4","5","6",["__more__","יותר"]]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 const milN=()=>($("mil").value.match(/\d{4}/g)||[]).length;
@@ -215,7 +217,8 @@ $("rules").textContent=RULES; $("know").textContent=KNOW;
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.name==="plus") $("plus_o").classList.toggle("on",t.value==="__more__");
-  if(t.name==="source") $("source_o").classList.toggle("on",t.value==="__other_option__");
+  if(t.name==="date") $("date_o").classList.toggle("on",t.value==="custom");
+if(t.name==="source") $("source_o").classList.toggle("on",t.value==="__other_option__");
   const f=t.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");
 });
 document.addEventListener("input",e=>{const f=e.target.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");});
@@ -224,7 +227,7 @@ const qd=new URLSearchParams(location.search).get("date");
 if(qd){const i=DATES.findIndex(x=>!x.full&&(x.v||x.o).startsWith(qd)); if(i>=0){const r=document.querySelector(`input[name="date"][value="${i}"]`); r.checked=true;}}
 
 function check(k){
-  if(k==="date"){return !!val("date");}
+  if(k==="date"){const v=val("date"); return !!v&&(v!=="custom"||!!$("date_o").value.trim());}
   if(k==="name") return !!$("name").value.trim();
   if(k==="insta") return !!$("insta").value.trim();
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
@@ -252,7 +255,8 @@ function build(){
   const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim()||"—");}
   else {add(E.source,"__other_option__"); add(E.source+".other_option_response","—");} // в Google-форме вопрос обязательный
   const dv=val("date"); const x=DATES[+dv];
-  if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
+  if(dv==="custom"){add(E.date,"__other_option__"); add(E.date+".other_option_response",$("date_o").value.trim());}
+else if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
   else if(x) add(E.date,x.v);
   for(const k of ["drink","ok"]){const v=val(k); if(v) add(E[k],v);}
   // в форме на иврите нет полей оплаты и дня рождения: пишем их служебной строкой в «משהו נוסף», как формат в русской
