@@ -221,7 +221,7 @@ function build(){
   return d.map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
 }
 function done(){
-  $("done").innerHTML=`<h2>Спасибо!</h2><p>Мы получили заявку и пришлём ссылку на оплату предоплаты (минимум 100 ₪ за участника или вся сумма). Дата закрепляется после оплаты.</p><p class="contact">Вопросы? Напиши нам в директ <span class="ltr">@we_met_il</span> или в WhatsApp <span class="ltr">053-7321363</span>.</p>`;
+  $("done").innerHTML=`<h2>Спасибо!</h2><p>Мы получили заявку. <b>Дата закрепляется после предоплаты: минимум 100 ₪ за участника или вся сумма.</b></p><a class="pay" href="https://meshulam.co.il/s/9ab6c7e4-445c-9465-8f48-e32c400f06b1" target="_blank" rel="noopener">Оплатить 100 ₪ предоплата</a><p class="hint" style="margin:0 0 8px">Участников больше одного? Оплати 100 ₪ за каждого или напиши нам, подскажем сумму.</p><p class="contact">Вопросы? Напиши нам в директ <span class="ltr">@we_met_il</span> или в WhatsApp <span class="ltr">053-7321363</span>.</p>`;
   $("reg").style.display="none"; $("done").classList.add("on"); window.scrollTo({top:0,behavior:"smooth"});
 }
 $("send").addEventListener("click",e=>{
