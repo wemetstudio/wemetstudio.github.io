@@ -39,6 +39,7 @@ textarea{min-height:90px;resize:vertical}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}}
 .dates{display:grid;gap:8px}
+.dc.oth .in{grid-template-columns:1fr}.dc.oth{cursor:default}
 .dc{position:relative;display:block;cursor:pointer}
 .dc input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .dc .in{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid transparent;transition:all .15s}
@@ -206,7 +207,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"><span>${esc(l)}</span></label>`}).join("");};
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 
-$("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("");
+$("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
+ `<div class="dc oth"><span class="in"><span class="fmt">תאריך אחר או קבוצה פרטית<small>(בתיאום מראש עם המנהל בהודעה פרטית)</small></span></span></div>`;
 chips("src","source",[...SRC,["__other_option__","אחר"]]);
 chips("plq","plus",["1","2","3","4","5","6",["__more__","יותר"]]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 const milN=()=>($("mil").value.match(/\d{4}/g)||[]).length;
