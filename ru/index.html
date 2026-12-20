@@ -161,10 +161,10 @@ const upcoming=x=>{const d=dateOf(x.o||x.v); return !d||d>=TODAY;};
 const DATES_ALL=[
  {o:"15.12 в 18.15 (иврит)",d:"15 дек",w:"вт · 18:15",fmt:"Фристайл керамика",sub:"англ/рус",tag:"Осталось 2 места",price:"230 ₪"},
  {o:"18.12 в 10.00 (иврит)",d:"18 дек",w:"пт · 10:00",fmt:"Фристайл керамика",sub:HE,full:1,price:"250 ₪"},
- {o:"18.12 в 14.00 (иврит)",d:"18 дек",w:"пт · 14:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 1 место",price:"250 ₪"},
+ {o:"18.12 в 14.00 (иврит)",d:"18 дек",w:"пт · 14:00",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 2 места",price:"250 ₪"},
  {v:"19.12 в 17.30",d:"19 дек",w:"сб · 17:30",fmt:"Фристайл керамика",sub:"(новогодние игрушки — 230 ₪) · группа состоится от 5 человек",price:"260 ₪",opts:ALL},
  {o:"20.12 в 18.15 (иврит)",d:"20 дек",w:"вс · 18:15",fmt:"Фристайл керамика",sub:HE,full:1,price:"230 ₪"},
- {o:"21.12 в 18.15 (иврит)",d:"21 дек",w:"пн · 18:15",fmt:"Фристайл керамика",sub:HE,full:1,price:"230 ₪"},
+ {o:"21.12 в 18.15 (иврит)",d:"21 дек",w:"пн · 18:15",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 5 мест",price:"230 ₪"},
  {v:"22.12 в 19.00",d:"22 дек",w:"вт · 19:00",fmt:"Новогодние венки",tag:"Осталось 4 места",price:"350 ₪"},
  {v:"23.12 в 19.00",d:"23 дек",w:"ср · 19:00",fmt:"Новогодние венки",full:1,price:"350 ₪"},
  {o:"26.12 в 15.00",d:"26 дек",w:"сб · 15:00",fmt:"Фристайл керамика",tag:"Осталось 8 мест",price:"260 ₪"},
@@ -188,7 +188,7 @@ const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isAr
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 
 $("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"Мест нет":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
- `<a class="dc oth" href="/private-ru/"><span class="in"><span class="fmt">Другая дата или частная группа<small>Выбери свободный слот и оставь заявку</small></span><span class="pr">→</span></span></a>`;
+ `<a class="dc oth" href="/private-ru/"><span class="in"><span class="fmt">Другая дата или частная группа<small>Выбери свободный слот и оставь заявку<br>(по предварительному согласованию с менеджером в директе)</small></span><span class="pr">→</span></span></a>`;
 chips("src","source",[...SRC,["__other_option__","Другое"]]);
 chips("plq","plus",["1","2","3","4","5","6",["__more__","Больше"]]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 $("rules").textContent=RULES; $("know").textContent=KNOW;
