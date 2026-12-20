@@ -230,7 +230,7 @@ function build(){
   return d.map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
 }
 function done(){
-  $("done").innerHTML=`<h2>תודה!</h2><p>קיבלנו את הבקשה. נחזור אליכם בהקדם עם הצעה ושעה מדויקת. <b>המועד נשמר לאחר תשלום מקדמה של לפחות 100 ₪ למשתתף.</b></p><a class="pay" href="https://meshulam.co.il/s/9ab6c7e4-445c-9465-8f48-e32c400f06b1" target="_blank" rel="noopener">לתשלום מקדמה 100 ₪</a><p class="hint" style="margin:0 0 8px">יותר ממשתתף אחד? אפשר לשלם 100 ₪ על כל משתתף או לכתוב לנו ונעדכן בסכום.</p><p class="contact">שאלות בינתיים? כתבו לנו בהודעה פרטית <span class="ltr">@we_met_studio</span> או בווטסאפ <span class="ltr">053-7321363</span>.</p>`;
+  $("done").innerHTML=`<h2>תודה!</h2><p>קיבלנו את הבקשה. נחזור אליכם בהקדם עם הצעה ושעה מדויקת. <b>המועד נשמר לאחר תשלום מקדמה של לפחות 100 ₪ למשתתף.</b></p><a class="pay" href="https://meshulam.co.il/s/9ab6c7e4-445c-9465-8f48-e32c400f06b1" target="_blank" rel="noopener">לתשלום מקדמה 100 ₪</a><p class="hint" style="margin:0 0 8px">יותר ממשתתף אחד? אפשר לשלם 100 ₪ על כל משתתף או לכתוב לנו ונעדכן בסכום.<br>אפשר גם לשלם את כל הסכום מראש: כתבו לנו בהודעה פרטית ונשלח קישור לסכום המתאים.</p><p class="contact">שאלות בינתיים? כתבו לנו בהודעה פרטית <span class="ltr">@we_met_studio</span> או בווטסאפ <span class="ltr">053-7321363</span>.</p>`;
   $("reg").style.display="none"; $("done").classList.add("on"); window.scrollTo({top:0,behavior:"smooth"});
 }
 $("send").addEventListener("click",e=>{
