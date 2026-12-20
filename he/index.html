@@ -54,7 +54,6 @@ textarea{min-height:90px;resize:vertical}
 .dc.oth .in{grid-template-columns:1fr}
 .prices{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.prices span{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px}.prices b{font-weight:600;margin-left:4px}
 .fmts{display:grid;gap:8px}.fmts a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none}.fmts a:hover{background:#ececee}.fmts b{font-weight:600;font-size:16px}.fmts span{grid-column:1;font-size:13.5px;color:#52525b}.fmts i{grid-column:2;grid-row:1/3;font-style:normal;font-size:18px;color:var(--mut)}
-.fmts a:not([href]){cursor:default}.fmts a:not([href]):hover{background:var(--soft)}
 .slotlink{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
 .h3{font-size:15px;font-weight:600;color:var(--mut);margin:22px 0 12px}
 .sqs{display:flex;flex-wrap:wrap;gap:8px}
@@ -83,6 +82,7 @@ details.info summary::after{content:"+";color:var(--mut);font-size:20px}
 details.info[open] summary::after{content:"−"}
 .ib{padding:0 20px 18px;font-size:14px;color:#3f3f46;white-space:pre-line}
 .send{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer;margin-top:6px}
+.pinfo{background:#f6f1ea;border-radius:14px;padding:14px 16px;margin:18px 0 12px;font-size:14px;line-height:1.6}.pinfo b{display:block;margin-bottom:6px}.pinfo ul{margin:0;padding:0 18px 0 0}.pinfo li{margin:0 0 6px}
 .note{font-size:13px;color:var(--mut);text-align:center;margin:12px 0 0}
 .done{display:none}.done.on{display:block}
 .done h2{font-size:24px;color:var(--ink);margin:0 0 6px}
@@ -103,9 +103,9 @@ details.info[open] summary::after{content:"−"}
     <div class="card">
       <h2>איזה פורמט מתאים לכם?</h2>
       <div class="fmts">
-        <a aria-disabled="true"><b>אתם שניים, והשעות בלוח לא מתאימות לכם?</b><span>זוגות: החל מ-420 ₪ לשניים. יש סלוטים פנויים גם בשעות היום.</span></a>
-        <a aria-disabled="true"><b>חבורה או אירוע?</b><span>קבוצה פרטית: בוחרים סלוט, ואנחנו חוזרים אליכם עם הצעה.</span></a>
-        <a aria-disabled="true"><b>רוצים להצטרף לקבוצה קיימת?</b><span>נרשמים לתאריך ברשימה למטה.</span></a>
+        <a href="/private/"><b>אתם שניים, והשעות בלוח לא מתאימות לכם?</b><span>זוגות: החל מ-420 ₪ לשניים. יש סלוטים פנויים גם בשעות היום.</span><i>←</i></a>
+        <a href="/private/"><b>חבורה או אירוע?</b><span>קבוצה פרטית: בוחרים סלוט, ואנחנו חוזרים אליכם עם הצעה.</span><i>←</i></a>
+        <a href="#dates"><b>רוצים להצטרף לקבוצה קיימת?</b><span>נרשמים לתאריך ברשימה למטה.</span><i>↓</i></a>
       </div>
       <p class="spec" style="margin-top:12px">בלוח התאריכים למטה מופיעה בעיקר סדנת קרמיקה פריסטייל. אם אתם רוצים אירוע פרטי, בחרו סלוט דרך הקישורים למעלה.</p>
     </div>
@@ -156,6 +156,13 @@ details.info[open] summary::after{content:"−"}
     <details class="info"><summary>מה חשוב לדעת</summary><div class="ib" id="know"></div></details>
     <details class="info"><summary>מדיניות דחייה</summary><div class="ib" id="rules"></div></details>
 
+    <div class="pinfo"><b>חשוב לדעת על ההרשמה</b><ul>
+      <li>ההרשמה מאושרת רק לאחר תשלום מקדמה של לפחות 100 ₪ למשתתף.</li>
+      <li>דילגתם על שלב התשלום או יצאתם מהדף? אין צורך למלא את הטופס שוב. כתבו לנו בהודעה פרטית באינסטגרם ונשלח קישור לתשלום.</li>
+      <li>יש שאלות לגבי המחירים? כתבו לנו בהודעה פרטית באינסטגרם <span class="ltr">@we_met_studio</span>.</li>
+      <li>יום לפני הסדנה נשלח תזכורת עם התאריך, השעה והכתובת.</li>
+    </ul></div>
+
     <a class="send" id="send" href="#">למעבר לתשלום</a>
     <p class="note">בלחיצה על הכפתור אתם מסכימים לכללי הסטודיו.</p>
   </form>
@@ -177,20 +184,19 @@ const upcoming=x=>{const d=dateOf(x.d&&/\./.test(x.d)?x.d:(x.o||x.v)); return !d
 const DATES_ALL=[
  {v:"15.12 at 18.15",d:"15 בדצמ׳",w:"יום ג׳ · 18:15",fmt:FR,tag:"נשארו 2 מקומות",price:"230 ₪"},
  {v:"18.12 at 10.00",d:"18 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,full:1,price:"250 ₪"},
- {v:"18.12 at 14.00",d:"18 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשאר מקום 1",price:"250 ₪"},
+ {v:"18.12 at 14.00",d:"18 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 2 מקומות",price:"250 ₪"},
  {v:"20.12 at 18.15",d:"20 בדצמ׳",w:"יום א׳ · 18:15",fmt:FR,full:1,price:"230 ₪"},
- {o:"21.12 at 18.15",d:"21 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,full:1,price:"230 ₪"},
+ {o:"21.12 at 18.15",d:"21 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,tag:"נשארו 5 מקומות",price:"230 ₪"},
  {o:"23.12 at 19.00",d:"23 בדצמ׳",w:"יום ד׳ · 19:00",fmt:FR+" / נרות",sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {o:"25.12 at 10.00",d:"25 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,full:1,price:"250 ₪"},
  {o:"25.12 at 14.00",d:"25 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"250 ₪"},
- {o:"28.12 at 18.15",d:"28 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 6 מקומות",price:"230 ₪"},
+ {o:"28.12 at 18.15",d:"28 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {o:"30.12 at 18.15",d:"30 בדצמ׳",w:"יום ד׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {o:"04.01 at 18.15",d:"4 בינו׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {o:"06.01 at 18.15",d:"6 בינו׳",w:"יום ד׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"},
  {v:"08.01 at 10.00",d:"8 בינו׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 6 מקומות",price:"250 ₪"},
  {v:"08.01 at 14.00",d:"8 בינו׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 4 מקומות",price:"250 ₪"},
- {v:"14.01 at 18.15",d:"14 בינו׳",w:"יום ה׳ · 18:15",fmt:FR,tag:"נשארו 4 מקומות",price:"230 ₪"},
-{o:"26.01 at 18.15",d:"26 בינו׳",w:"יום ג׳ · 18:15",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"230 ₪"}
+ {v:"14.01 at 18.15",d:"14 בינו׳",w:"יום ה׳ · 18:15",fmt:FR,tag:"נשארו 4 מקומות",price:"230 ₪"}
 ];
 const DATES=DATES_ALL.filter(upcoming);
 const SRC=["אני עוקב/ת אחרי We_met_studio","אני עוקב/ת אחרי We_Met_il","מאלי","מחבר/ה","פייסבוק"];
@@ -208,7 +214,6 @@ const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isAr
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 
 $("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("");
-$("dates").innerHTML+=`<label class="dc"><input type="radio" name="date" value="custom"><span class="in" style="grid-template-columns:1fr"><span class="fmt">תאריך אחר, לכתוב ידנית<small style="font-size:11.5px">תאריך שסוכם מראש עם המנהל/ת באינסטגרם</small></span></span></label><input type="text" class="sub" id="date_o" placeholder="לדוגמה: 02.02 ב-18:15">`;
 chips("src","source",[...SRC,["__other_option__","אחר"]]);
 chips("plq","plus",["1","2","3","4","5","6",["__more__","יותר"]]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 const milN=()=>($("mil").value.match(/\d{4}/g)||[]).length;
@@ -218,8 +223,7 @@ $("rules").textContent=RULES; $("know").textContent=KNOW;
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.name==="plus") $("plus_o").classList.toggle("on",t.value==="__more__");
-  if(t.name==="date") $("date_o").classList.toggle("on",t.value==="custom");
-if(t.name==="source") $("source_o").classList.toggle("on",t.value==="__other_option__");
+  if(t.name==="source") $("source_o").classList.toggle("on",t.value==="__other_option__");
   const f=t.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");
 });
 document.addEventListener("input",e=>{const f=e.target.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");});
@@ -228,7 +232,7 @@ const qd=new URLSearchParams(location.search).get("date");
 if(qd){const i=DATES.findIndex(x=>!x.full&&(x.v||x.o).startsWith(qd)); if(i>=0){const r=document.querySelector(`input[name="date"][value="${i}"]`); r.checked=true;}}
 
 function check(k){
-  if(k==="date"){const v=val("date"); return !!v&&(v!=="custom"||!!$("date_o").value.trim());}
+  if(k==="date"){return !!val("date");}
   if(k==="name") return !!$("name").value.trim();
   if(k==="insta") return !!$("insta").value.trim();
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
@@ -239,9 +243,9 @@ function check(k){
 }
 function done(){
   const p=val("pay"); const pick=LINKS.findIndex(l=>l.m&&p&&p.startsWith(l.m));
-  let h=`<h2>תודה!</h2><p>אתם ברשימת האורחים. כדי להשלים את ההרשמה, נא לשלם על ההשתתפות.</p>`;
+  let h=`<h2>תודה!</h2><p><b>ההרשמה מאושרת רק לאחר תשלום מקדמה של לפחות 100 ₪ למשתתף.</b> נא לבצע את התשלום עכשיו. אם יצאתם מהדף בלי לשלם, אין צורך למלא את הטופס שוב, כתבו לנו בהודעה פרטית.</p>`;
   if(pick>=0) h+=`<a class="pay" href="${LINKS[pick].u}" target="_blank" rel="noopener">לתשלום ${esc(LINKS[pick].l)}</a><p class="hint" style="margin:0 0 8px">סכומים אחרים</p>`;
-  h+=`<ul class="links">${LINKS.filter((_,i)=>i!==pick).map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.l)}</span><span>←</span></a></li>`).join("")}</ul><p class="contact">אם משהו לא מסתדר בתשלום, כתבו לנו בהודעה פרטית <span class="ltr">@we_met_studio</span> או בווטסאפ <span class="ltr">+972 053-7321363</span>.</p>`;
+  h+=`<ul class="links">${LINKS.filter((_,i)=>i!==pick).map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.l)}</span><span>←</span></a></li>`).join("")}</ul><p class="contact">אם משהו לא מסתדר בתשלום, כתבו לנו בהודעה פרטית <span class="ltr">@we_met_studio</span> או בווטסאפ <span class="ltr">+972 053-7321363</span>.</p><p class="contact">יום לפני הסדנה נשלח תזכורת עם התאריך, השעה והכתובת.</p>`;
   $("done").innerHTML=h; $("reg").style.display="none"; $("done").classList.add("on"); window.scrollTo({top:0,behavior:"smooth"});
 }
 const KEYS=["date","name","email","insta","plus","ok"];
@@ -256,8 +260,7 @@ function build(){
   const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim()||"—");}
   else {add(E.source,"__other_option__"); add(E.source+".other_option_response","—");} // в Google-форме вопрос обязательный
   const dv=val("date"); const x=DATES[+dv];
-  if(dv==="custom"){add(E.date,"__other_option__"); add(E.date+".other_option_response",$("date_o").value.trim());}
-else if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
+  if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
   else if(x) add(E.date,x.v);
   for(const k of ["drink","ok"]){const v=val(k); if(v) add(E[k],v);}
   // в форме на иврите нет полей оплаты и дня рождения: пишем их служебной строкой в «משהו נוסף», как формат в русской
