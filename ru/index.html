@@ -175,6 +175,8 @@ const DATES_ALL=[
  {o:"14.01 в 18.15 (иврит)",d:"14 янв",w:"чт · 18:15",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 4 места",price:"230 ₪"},
  {o:"26.01 в 18.15 (иврит)",d:"26 янв",w:"вт · 18:15",fmt:"Фристайл керамика",sub:HE,tag:"Осталось 8 мест",price:"230 ₪"}
 ];
+// Места берутся из seats.json (его автоматически обновляет задача студии); если файл не загрузился, остаются значения выше
+try{const q=new XMLHttpRequest();q.open("GET","../seats.json?t="+Date.now(),false);q.send();if(q.status===200){const S=(JSON.parse(q.responseText).seats)||{};const pad=n=>String(n).padStart(2,"0");DATES_ALL.forEach(x=>{const m=String(x.o||x.v).match(/(\d{1,2})\.(\d{2})\D+(\d{1,2})[.:](\d{2})/);if(!m)return;const k=pad(m[1])+"."+m[2]+" "+pad(m[3])+":"+m[4];if(!(k in S))return;const n=+S[k];if(n<=0){x.full=1;delete x.tag;}else if(!x.full){x.tag=n===1?"Осталось 1 место":(n<5?"Осталось "+n+" места":"Осталось "+n+" мест");}});}}catch(e){}
 const DATES=DATES_ALL.filter(upcoming);
 const SRC=["Подписан/а на We Met","От Элли","От друга, подруги","Из рекламы"];
 const DRK=["Чай, вода","Хотелось бы вино","Хотелось бы игристое"];
