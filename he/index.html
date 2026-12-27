@@ -185,7 +185,8 @@ const DATES_ALL=[
  {o:"25.12 at 10.00",d:"25 בדצמ׳",w:"יום ו׳ · 10:00",fmt:FR,full:1,price:"250 ₪"},
  {o:"25.12 at 14.00",d:"25 בדצמ׳",w:"יום ו׳ · 14:00",fmt:FR,full:1,price:"250 ₪"},
  {o:"28.12 at 18.15",d:"28 בדצמ׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,full:1,price:"230 ₪"},
- {o:"30.12 at 18.15",d:"30 בדצמ׳",w:"יום ד׳ · 18:15",fmt:FR,sub:"קבוצה רב־לשונית · פורמט מעורב",tag:"נשארו 8 מקומות",price:"230 ₪"},
+ {o:"29.12 at 18.15",d:"29 בדצמ׳",w:"יום ג׳ · 18:15",fmt:FR,sub:"לבירורים בדירקט",tag:"זמין לקבוצה פרטית או לדייט",priv:1,price:"230 ₪"},
+ {o:"30.12 at 19.00",d:"30 בדצמ׳",w:"יום ד׳ · 19:00",fmt:FR,sub:"לבירורים בדירקט",tag:"זמין לקבוצה פרטית או לדייט",priv:1,price:"230 ₪"},
   {o:"01.01 at 10.00",d:"1 בינו׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 4 מקומות",price:"250 ₪"},
  {o:"01.01 at 14.00",d:"1 בינו׳",w:"יום ו׳ · 14:00",fmt:FR,sub:PG,tag:"נשארו 8 מקומות",price:"250 ₪"},
  {o:"04.01 at 18.15",d:"4 בינו׳",w:"יום ב׳ · 18:15",fmt:FR,sub:PG,full:1,price:"230 ₪"},
@@ -205,7 +206,7 @@ const DATES_ALL=[
  {o:"05.02 at 14.00",d:"5 בפבר׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 8 מקומות",price:"250 ₪"}
 ];
 // Места берутся из seats.json (его автоматически обновляет задача студии); если файл не загрузился, остаются значения выше
-try{const q=new XMLHttpRequest();q.open("GET","../seats.json?t="+Date.now(),false);q.send();if(q.status===200){const S=(JSON.parse(q.responseText).seats)||{};const pad=n=>String(n).padStart(2,"0");DATES_ALL.forEach(x=>{const m=String(x.o||x.v).match(/(\d{1,2})\.(\d{2})\D+(\d{1,2})[.:](\d{2})/);if(!m)return;const k=pad(m[1])+"."+m[2]+" "+pad(m[3])+":"+m[4];if(!(k in S))return;const n=+S[k];if(n<=0){x.full=1;delete x.tag;}else if(!x.full){x.tag=n===1?"נשאר מקום אחד":"נשארו "+n+" מקומות";}});}}catch(e){}
+try{const q=new XMLHttpRequest();q.open("GET","../seats.json?t="+Date.now(),false);q.send();if(q.status===200){const S=(JSON.parse(q.responseText).seats)||{};const pad=n=>String(n).padStart(2,"0");DATES_ALL.forEach(x=>{if(x.priv)return;const m=String(x.o||x.v).match(/(\d{1,2})\.(\d{2})\D+(\d{1,2})[.:](\d{2})/);if(!m)return;const k=pad(m[1])+"."+m[2]+" "+pad(m[3])+":"+m[4];if(!(k in S))return;const n=+S[k];if(n<=0){x.full=1;delete x.tag;}else if(!x.full){x.tag=n===1?"נשאר מקום אחד":"נשארו "+n+" מקומות";}});}}catch(e){}
 const DATES=DATES_ALL.filter(upcoming);
 const SRC=["אני עוקב/ת אחרי We_met_studio","אני עוקב/ת אחרי We_Met_il","מאלי","מחבר/ה","פייסבוק"];
 const DRK=[["תה, מים","תה / מים"],["יין לבן יבש","יין לבן יבש"],["קאווה","קאווה"]];
