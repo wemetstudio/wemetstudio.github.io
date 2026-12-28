@@ -203,7 +203,9 @@ const DATES_ALL=[
  {o:"29.01 at 10.00",d:"29 בינו׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 8 מקומות",price:"250 ₪"},
  {o:"29.01 at 14.00",d:"29 בינו׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 8 מקומות",price:"250 ₪"},
  {o:"05.02 at 10.00",d:"5 בפבר׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 8 מקומות",price:"250 ₪"},
- {o:"05.02 at 14.00",d:"5 בפבר׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 8 מקומות",price:"250 ₪"}
+ {o:"05.02 at 14.00",d:"5 בפבר׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 8 מקומות",price:"250 ₪"},
+ {o:"19.02 at 10.00",d:"19 בפבר׳",w:"יום ו׳ · 10:00",fmt:FR,tag:"נשארו 8 מקומות",price:"250 ₪"},
+   {o:"19.02 at 14.00",d:"19 בפבר׳",w:"יום ו׳ · 14:00",fmt:FR,tag:"נשארו 8 מקומות",price:"250 ₪"}
 ];
 // Места берутся из seats.json (его автоматически обновляет задача студии); если файл не загрузился, остаются значения выше
 try{const q=new XMLHttpRequest();q.open("GET","../seats.json?t="+Date.now(),false);q.send();if(q.status===200){const S=(JSON.parse(q.responseText).seats)||{};const pad=n=>String(n).padStart(2,"0");DATES_ALL.forEach(x=>{if(x.priv)return;const m=String(x.o||x.v).match(/(\d{1,2})\.(\d{2})\D+(\d{1,2})[.:](\d{2})/);if(!m)return;const k=pad(m[1])+"."+m[2]+" "+pad(m[3])+":"+m[4];if(!(k in S))return;const n=+S[k];if(n<=0){x.full=1;delete x.tag;}else if(!x.full){x.tag=n===1?"נשאר מקום אחד":"נשארו "+n+" מקומות";}});}}catch(e){}
