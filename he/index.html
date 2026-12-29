@@ -39,7 +39,7 @@ textarea{min-height:90px;resize:vertical}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}}
 .dates{display:grid;gap:8px}
-.dc.oth .in{grid-template-columns:1fr}.dc.oth{cursor:default}
+.dc.oth .in{grid-template-columns:1fr}.dc.oth{cursor:pointer}
 .dc{position:relative;display:block;cursor:pointer}
 .dc input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .dc .in{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid transparent;transition:all .15s}
@@ -225,7 +225,7 @@ const chips=(id,name,list)=>{$(id).innerHTML=list.map(o=>{const [v,l]=Array.isAr
 const val=k=>(document.querySelector(`input[name="${k}"]:checked`)||{}).value||"";
 
 $("dates").innerHTML=DATES.map((x,i)=>`<label class="dc${x.full?" full":""}"><input type="radio" name="date" value="${i}"${x.full?" disabled":""}><span class="in"><span class="d">${esc(x.d)}<small>${esc(x.w)}</small></span><span class="fmt">${(x.full||x.tag)?`<span class="tag">${x.full?"אין מקומות":esc(x.tag)}</span><br>`:""}${esc(x.fmt)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><span class="pr">${esc(x.price)}</span></span></label>`).join("")+
- `<div class="dc oth"><span class="in"><span class="fmt">תאריך אחר או קבוצה פרטית<small>(בתיאום מראש עם המנהל בהודעה פרטית)</small></span></span></div>`;
+ `<label class="dc oth"><input type="radio" name="date" value="other"><span class="in"><span class="fmt">תאריך אחר או קבוצה פרטית<small>(בתיאום מראש עם המנהל בהודעה פרטית)</small></span></span></label><input type="text" class="sub" id="date_o" placeholder="כתבו תאריך ושעה רצויים">`;
 chips("src","source",[...SRC,["__other_option__","אחר"]]);
 chips("plq","plus",["1","2","3","4","5","6",["__more__","יותר"]]); chips("drk","drink",DRK); chips("pay","pay",PAY); chips("okq","ok",OK);
 const milN=()=>($("mil").value.match(/\d{4}/g)||[]).length;
@@ -236,6 +236,7 @@ document.addEventListener("change",e=>{
   const t=e.target;
   if(t.name==="plus") $("plus_o").classList.toggle("on",t.value==="__more__");
   if(t.name==="source") $("source_o").classList.toggle("on",t.value==="__other_option__");
+  if(t.name==="date") $("date_o").classList.toggle("on",t.value==="other");
   const f=t.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");
 });
 document.addEventListener("input",e=>{const f=e.target.closest(".f.bad"); if(f&&check(f.dataset.k)) f.classList.remove("bad");});
@@ -244,7 +245,7 @@ const qd=new URLSearchParams(location.search).get("date");
 if(qd){const i=DATES.findIndex(x=>!x.full&&(x.v||x.o).startsWith(qd)); if(i>=0){const r=document.querySelector(`input[name="date"][value="${i}"]`); r.checked=true;}}
 
 function check(k){
-  if(k==="date"){return !!val("date");}
+  if(k==="date"){const v=val("date"); return !!v&&(v!=="other"||!!$("date_o").value.trim());}
   if(k==="name") return !!$("name").value.trim();
   if(k==="insta") return !!$("insta").value.trim();
   if(k==="email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim());
@@ -272,8 +273,9 @@ function build(){
   if(!insta) add(E.insta,"—"); // в Google-форме инстаграм обязателен
   const s=val("source"); if(s){add(E.source,s); if(s==="__other_option__") add(E.source+".other_option_response",$("source_o").value.trim()||"—");}
   else {add(E.source,"__other_option__"); add(E.source+".other_option_response","—");} // в Google-форме вопрос обязательный
-  const dv=val("date"); const x=DATES[+dv];
-  if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
+  const dv=val("date"); const x=dv==="other"?null:DATES[+dv];
+  if(dv==="other"){add(E.date,"__other_option__"); add(E.date+".other_option_response",$("date_o").value.trim());}
+  else if(x&&x.o){add(E.date,"__other_option__"); add(E.date+".other_option_response",x.o);}
   else if(x) add(E.date,x.v);
   for(const k of ["drink","ok"]){const v=val(k); if(v) add(E[k],v);}
   // в форме на иврите нет полей оплаты и дня рождения: пишем их служебной строкой в «משהו נוסף», как формат в русской
