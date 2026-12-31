@@ -229,7 +229,7 @@ function done(){
   const p=val("pay"); const pick=LINKS.findIndex(l=>l.m&&p&&p.startsWith(l.m));
   let h=`<h2>Спасибо!</h2><p>Ты в списке гостей. Чтобы завершить регистрацию, оплати участие.</p>`;
   if(pick>=0) h+=`<a class="pay" href="${LINKS[pick].u}" target="_blank" rel="noopener">Оплатить ${esc(LINKS[pick].l)}</a><p class="hint" style="margin:0 0 8px">Другие суммы</p>`;
-  h+=`<ul class="links">${LINKS.filter((_,i)=>i!==pick).map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.l)}</span><span>→</span></a></li>`).join("")}</ul><p class="contact">Если с оплатой что-то не так — пиши в директ @we_met_il или WhatsApp +972 053-7321363.</p>`;
+  h+=`<ul class="links">${LINKS.filter((_,i)=>i!==pick).map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.l)}</span><span>→</span></a></li>`).join("")}</ul><p class="contact"><b>Если оплачиваешь с другого имени, пожалуйста, напиши нам об этом в директ @we_met_il, чтобы мы смогли отследить платёж.</b></p><p class="contact">Если с оплатой что-то не так — пиши в директ @we_met_il или WhatsApp +972 053-7321363.</p>`;
   $("done").innerHTML=h; $("reg").style.display="none"; $("done").classList.add("on"); window.scrollTo(0,0);
 }
 const KEYS=["date","name","email","insta","source","plus","ok"];
